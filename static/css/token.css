@@ -1,0 +1,66 @@
+
+/* ==========================================
+   EV CHARGE — THEME TOKENS
+========================================== */
+
+:root {
+    --bg-color: #101713;
+    --card-bg: #18221c;
+    --border-color: #2b3a30;
+    --text-primary: #edf4ed;
+    --text-secondary: #a5b5a8;
+    --accent-color: #a3e635;
+    --success-color: #86c94a;
+    --danger-color: #f87171;
+    --glass-bg: rgba(16, 23, 19, 0.92);
+    --btn-outline-text: #dff5c2;
+
+    --surface-soft: rgba(163, 230, 53, 0.07);
+    --shadow-soft: 0 12px 35px rgba(0, 0, 0, 0.16);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --content-width: 1180px;
+}
+
+html[data-theme='light'] {
+    --bg-color: #f5f7f3;
+    --card-bg: #ffffff;
+    --border-color: #e1e8df;
+    --text-primary: #202a22;
+    --text-secondary: #68766b;
+    --accent-color: #548b20;
+    --success-color: #388e3c;
+    --danger-color: #dc5555;
+    --glass-bg: rgba(255, 255, 255, 0.94);
+    --btn-outline-text: #426d1c;
+    --surface-soft: rgba(84, 139, 32, 0.07);
+    --shadow-soft: 0 12px 32px rgba(31, 50, 33, 0.07);
+}
+
+html[data-theme='ocean'] {
+    --bg-color: #091c25;
+    --card-bg: #102c38;
+    --border-color: #254858;
+    --text-primary: #e4f3f8;
+    --text-secondary: #9ab9c7;
+    --accent-color: #65d6c2;
+    --success-color: #55d6a0;
+    --danger-color: #fb7185;
+    --glass-bg: rgba(9, 28, 37, 0.94);
+    --btn-outline-text: #b8f4e9;
+    --surface-soft: rgba(101, 214, 194, 0.07);
+}
+
+html[data-theme='sunset'] {
+    --bg-color: #21171a;
+    --card-bg: #302126;
+    --border-color: #50343d;
+    --text-primary: #f9e9e8;
+    --text-secondary: #c9aeb0;
+    --accent-color: #ff9a76;
+    --success-color: #79d6a0;
+    --danger-color: #fb7185;
+    --glass-bg: rgba(33, 23, 26, 0.94);
+    --btn-outline-text: #ffd1bf;
+    --surface-soft: rgba(255, 154, 118, 0.07);
+}

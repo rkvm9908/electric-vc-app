@@ -1,0 +1,431 @@
+
+/* =========================================
+   EV CHARGE — BASE STYLES
+   Global layout, typography and components
+========================================= */
+
+/* Global reset */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--text-primary);
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+}
+
+p,
+span,
+label,
+td,
+th {
+    color: var(--text-primary);
+}
+
+.text-secondary,
+.text-muted,
+small {
+    color: var(--text-secondary) !important;
+}
+
+.text-accent {
+    color: var(--accent-color) !important;
+}
+
+/* Main layout */
+
+body > .container,
+body > main > .container {
+    width: 100%;
+    max-width: var(--content-width);
+}
+
+body > .container {
+    padding-left: 22px;
+    padding-right: 22px;
+    padding-bottom: 48px;
+}
+
+/* Cards and surfaces */
+
+.card {
+    min-width: 0;
+    padding: 24px;
+    margin-bottom: 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    border-color: color-mix(in srgb, var(--accent-color) 38%, var(--border-color));
+}
+
+.card h3,
+.card h4 {
+    margin-bottom: 14px;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Buttons */
+
+.btn {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 10px;
+    font-weight: 650;
+    transition: transform 0.18s ease, background 0.18s ease,
+                border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--surface-soft);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    color: #17210e !important;
+    background: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    color: #17210e !important;
+    background: color-mix(in srgb, var(--accent-color) 86%, white);
+    border-color: var(--accent-color);
+}
+
+.btn-outline-primary {
+    color: var(--btn-outline-text) !important;
+    background: transparent;
+    border: 1px solid var(--accent-color);
+}
+
+.btn-outline-primary:hover {
+    color: var(--bg-color) !important;
+    background: var(--accent-color);
+}
+
+.btn-secondary,
+.btn-back {
+    color: var(--text-primary) !important;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+/* Forms */
+
+.form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+    color: var(--text-primary) !important;
+    background: var(--bg-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 10px;
+    font-size: 0.94rem;
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--text-primary) !important;
+    background: var(--bg-color) !important;
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px var(--surface-soft) !important;
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-check-input {
+    background-color: var(--bg-color);
+    border-color: var(--border-color);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Dashboard statistics */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 22px;
+    text-align: left;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+
+.stat-card .value {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--accent-color) !important;
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+}
+
+.stat-card .label {
+    display: block;
+    color: var(--text-secondary) !important;
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+/* Common list items */
+
+.list-group-item {
+    padding: 14px 12px;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+    transition: background 0.2s ease, padding 0.2s ease;
+}
+
+.list-group-item:hover {
+    padding-left: 17px;
+    color: var(--accent-color) !important;
+    background: var(--surface-soft) !important;
+}
+
+/* Tables */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-md);
+}
+
+.table {
+    min-width: 620px;
+    margin-bottom: 0;
+    color: var(--text-primary);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table th {
+    padding: 14px 16px;
+    color: var(--text-secondary) !important;
+    background: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 14px 16px;
+    color: var(--text-primary) !important;
+    background: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.table tr:hover td {
+    background: var(--surface-soft) !important;
+}
+
+/* Alerts */
+
+.alert {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Bootstrap helpers and content safety */
+
+.row > *,
+[class*="col-"] {
+    min-width: 0;
+}
+
+pre,
+code {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+/* Responsive base styles */
+
+@media (max-width: 991.98px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body {
+        font-size: 0.94rem;
+    }
+
+    body > .container {
+        padding-left: 15px;
+        padding-right: 15px;
+        margin-top: 18px !important;
+        padding-bottom: 30px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 18px 0;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card .value {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        padding: 18px;
+        margin-bottom: 16px;
+        border-radius: 14px;
+    }
+
+    .row {
+        --bs-gutter-x: 1rem;
+    }
+
+    .btn-lg {
+        min-height: 46px;
+        padding: 10px 18px !important;
+        font-size: 0.95rem;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 45px;
+    }
+
+    .display-1 {
+        font-size: 3.2rem;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    h2 {
+        font-size: clamp(1.4rem, 6vw, 1.9rem);
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
+    .table {
+        min-width: 580px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

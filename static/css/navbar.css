@@ -1,0 +1,352 @@
+
+/* =========================================
+   EV CHARGE — NAVBAR STYLES
+   Navigation, dropdowns, theme selector
+========================================= */
+
+/* Base Bootstrap navbar */
+
+.navbar {
+    min-height: 72px;
+    padding: 12px 0;
+    background: var(--glass-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.navbar > .container {
+    max-width: 1280px;
+}
+
+.navbar-brand {
+    color: var(--text-primary) !important;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+}
+
+.navbar-brand i {
+    color: var(--accent-color);
+}
+
+.navbar-nav {
+    align-items: center;
+    gap: 3px;
+}
+
+.nav-link {
+    position: relative;
+    padding: 9px 12px !important;
+    margin: 0 2px;
+    color: var(--text-secondary) !important;
+    font-size: 0.91rem;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--accent-color) !important;
+    background: var(--surface-soft);
+}
+
+/* Navbar toggler */
+
+.navbar-toggler {
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 7px 10px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px var(--surface-soft);
+}
+
+.navbar-toggler-icon {
+    filter: invert(0.8);
+}
+
+html[data-theme='light'] .navbar-toggler-icon {
+    filter: none;
+}
+
+/* Dropdown menu */
+
+.dropdown-menu {
+    padding: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+}
+
+.dropdown-item {
+    padding: 9px 12px;
+    color: var(--text-primary);
+    border-radius: 8px;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+    color: var(--accent-color);
+    background: var(--surface-soft);
+}
+
+/* Dropdown overlap and stacking fix */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1100 !important;
+    overflow: visible !important;
+}
+
+.navbar .container,
+.navbar-collapse,
+.navbar-nav,
+.nav-item.dropdown {
+    overflow: visible !important;
+}
+
+.navbar .dropdown-menu {
+    position: absolute;
+    z-index: 1200 !important;
+    min-width: 150px;
+    margin-top: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.navbar .dropdown-item {
+    padding: 10px 16px;
+    color: var(--text-primary) !important;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus,
+.navbar .dropdown-item.active {
+    background: var(--surface-soft);
+    color: var(--accent-color) !important;
+}
+
+/* Keep home hero below navbar dropdown */
+
+.home-page,
+.home-hero {
+    position: relative;
+    z-index: auto;
+}
+
+/* EV Charge custom navbar */
+
+.ev-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    overflow: visible !important;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card-bg);
+    padding: 11px 0;
+}
+
+.ev-navbar .container,
+.ev-navbar .navbar-collapse,
+.ev-navbar .navbar-nav,
+.ev-navbar .nav-item {
+    overflow: visible !important;
+}
+
+/* Brand */
+
+.ev-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-primary) !important;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+
+.ev-brand-icon {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--accent-color) !important;
+    color: #17220f !important;
+    border: 1px solid var(--accent-color);
+}
+
+.ev-brand-icon i {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #17220f !important;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* Theme-specific brand icon contrast */
+
+html[data-theme="default"] .ev-brand-icon,
+html[data-theme="ocean"] .ev-brand-icon,
+html[data-theme="sunset"] .ev-brand-icon,
+html[data-theme="light"] .ev-brand-icon {
+    background: var(--accent-color) !important;
+    color: #17220f !important;
+}
+
+.ev-brand-accent {
+    color: var(--accent-color);
+}
+
+/* Navigation links */
+
+.ev-navbar .navbar-nav {
+    gap: 3px;
+}
+
+.ev-nav-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 11px !important;
+    border-radius: 9px;
+    color: var(--text-secondary) !important;
+    font-size: .8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+.ev-nav-link > i {
+    color: var(--accent-color);
+    font-size: .85rem;
+}
+
+.ev-nav-link:hover,
+.ev-nav-link:focus {
+    background: var(--surface-soft);
+    color: var(--text-primary) !important;
+}
+
+.ev-logout-link > i {
+    color: #f87171;
+}
+
+/* Custom navbar toggler */
+
+.ev-navbar-toggler {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 9px;
+    padding: 8px 11px;
+    color: var(--accent-color) !important;
+    box-shadow: none !important;
+}
+
+.ev-navbar-toggler i {
+    font-size: 1.1rem;
+}
+
+/* Theme dropdown */
+
+.ev-theme-menu {
+    z-index: 1200 !important;
+    min-width: 155px;
+    padding: 7px;
+    margin-top: 10px !important;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-soft);
+}
+
+.ev-theme-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: .82rem;
+}
+
+.ev-theme-menu .dropdown-item i {
+    width: 17px;
+    color: var(--accent-color);
+}
+
+.ev-theme-menu .dropdown-item:hover,
+.ev-theme-menu .dropdown-item.active {
+    background: var(--surface-soft);
+    color: var(--text-primary);
+}
+
+/* Responsive navbar */
+
+@media (max-width: 991.98px) {
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .navbar-collapse {
+        padding: 12px 0 5px;
+    }
+
+    .navbar-nav {
+        align-items: stretch;
+        gap: 2px;
+    }
+
+    .nav-link {
+        padding: 10px 12px !important;
+    }
+
+    .navbar-nav .dropdown {
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 1199px) {
+    .ev-nav-link {
+        gap: 5px;
+        padding: 9px 8px !important;
+        font-size: .75rem;
+    }
+}
+
+@media (max-width: 991px) {
+    .ev-navbar .navbar-collapse {
+        padding: 15px 0 5px;
+    }
+
+    .ev-navbar .navbar-nav {
+        align-items: stretch !important;
+        gap: 5px;
+    }
+
+    .ev-nav-link {
+        justify-content: flex-start;
+        padding: 11px 13px !important;
+        font-size: .85rem;
+    }
+
+    .ev-theme-item {
+        margin: 5px 0 0 !important;
+    }
+
+    .ev-theme-menu {
+        position: static !important;
+        transform: none !important;
+        margin: 5px 0 8px !important;
+    }
+}

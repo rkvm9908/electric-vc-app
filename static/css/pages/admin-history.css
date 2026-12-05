@@ -1,0 +1,461 @@
+
+/* ==========================================
+   ADMIN BOOKING HISTORY
+========================================== */
+
+.admin-history-page,
+.admin-analysis-page {
+    width: min(100%, var(--content-width, 1180px));
+    margin: 0 auto;
+    padding: 12px 0 35px;
+    color: var(--text-primary);
+}
+
+.admin-history-header,
+.admin-analysis-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.admin-history-eyebrow,
+.admin-analysis-eyebrow {
+    color: var(--accent-color);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-history-header h2,
+.admin-analysis-header h2 {
+    margin: 7px 0;
+    color: var(--text-primary);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+}
+
+.admin-history-header p,
+.admin-analysis-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .86rem;
+}
+
+.admin-history-analysis-btn,
+.admin-analysis-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    color: var(--text-primary) !important;
+    font-size: .82rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.admin-history-analysis-btn:hover,
+.admin-analysis-back-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color) !important;
+}
+
+/* History summary */
+
+.admin-history-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg, 18px);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-history-summary-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 1.25rem;
+}
+
+.admin-history-summary > div:last-child {
+    display: grid;
+    gap: 3px;
+}
+
+.admin-history-summary span {
+    color: var(--text-secondary);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.admin-history-summary strong {
+    color: var(--text-primary);
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.admin-history-summary small {
+    color: var(--text-secondary);
+    font-size: .7rem;
+}
+
+/* History filter */
+
+.admin-history-filter-card,
+.admin-history-table-card,
+.admin-analysis-filter-card,
+.admin-analysis-result-card {
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg, 18px);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-history-section-heading,
+.admin-analysis-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 19px 21px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-history-heading-icon,
+.admin-analysis-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+}
+
+.admin-history-section-heading h5,
+.admin-analysis-section-heading h5 {
+    margin: 0 0 4px;
+    color: var(--text-primary);
+    font-size: .98rem;
+    font-weight: 800;
+}
+
+.admin-history-section-heading p,
+.admin-analysis-section-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .78rem;
+}
+
+.admin-history-filter-form {
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1fr 1fr auto;
+    align-items: end;
+    gap: 13px;
+    padding: 20px;
+}
+
+.admin-history-field,
+.admin-analysis-field {
+    min-width: 0;
+}
+
+.admin-history-field label,
+.admin-analysis-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text-secondary);
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.admin-history-field .form-control,
+.admin-analysis-field .form-select {
+    min-height: 42px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-size: .82rem;
+}
+
+.admin-history-field .form-control:focus,
+.admin-analysis-field .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--surface-soft);
+}
+
+.admin-history-field input::placeholder {
+    color: var(--text-secondary);
+    opacity: .8;
+}
+
+.admin-history-apply-btn,
+.admin-analysis-compute-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid var(--accent-color);
+    border-radius: 9px;
+    background: var(--accent-color);
+    color: #172014;
+    font-size: .8rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* History table */
+
+.admin-history-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 19px 21px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-history-table-heading h5 {
+    margin: 0 0 4px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.admin-history-table-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .78rem;
+}
+
+.admin-history-table-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    color: var(--text-secondary);
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.admin-history-table-tag i {
+    color: var(--accent-color);
+}
+
+.admin-history-table {
+    min-width: 900px;
+    margin: 0;
+    color: var(--text-primary);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-history-table thead th {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+    font-size: .68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-history-table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: .8rem;
+    vertical-align: middle;
+}
+
+.admin-history-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-history-table tbody tr:hover td {
+    background: var(--surface-soft);
+}
+
+.admin-history-branch,
+.admin-history-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.admin-history-branch i,
+.admin-history-user i {
+    color: var(--accent-color);
+}
+
+.admin-history-vehicle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--text-primary);
+    font-size: .73rem;
+    font-weight: 700;
+}
+
+.admin-history-vehicle i {
+    color: var(--accent-color);
+}
+
+.admin-history-vehicle-number {
+    color: var(--text-primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-history-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.admin-history-date small {
+    color: var(--text-secondary);
+    font-size: .72rem;
+}
+
+.admin-history-cost {
+    color: var(--success-color);
+    white-space: nowrap;
+}
+
+.admin-history-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: .7rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-history-status.completed {
+    background: rgba(34, 197, 94, .13);
+    color: #22c55e;
+}
+
+.admin-history-status.other {
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+}
+
+.admin-history-empty {
+    padding: 38px 15px;
+    text-align: center;
+}
+
+.admin-history-empty > i {
+    margin-bottom: 12px;
+    color: var(--accent-color);
+    font-size: 1.8rem;
+}
+
+.admin-history-empty h6 {
+    color: var(--text-primary);
+    font-weight: 800;
+}
+
+.admin-history-empty p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .8rem;
+}
+
+.admin-history-table-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 19px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: .73rem;
+}
+
+.admin-history-table-footer i {
+    color: var(--accent-color);
+}
+
+@media (max-width: 1050px) {
+    .admin-history-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-history-filter-action {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-history-analysis-btn {
+        width: 100%;
+    }
+
+    .admin-history-filter-form {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .admin-history-filter-action {
+        grid-column: auto;
+    }
+
+    .admin-history-section-heading,
+    .admin-history-table-heading {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-history-summary {
+        padding: 15px;
+    }
+
+    .admin-history-summary-icon {
+        width: 44px;
+        height: 44px;
+    }
+}

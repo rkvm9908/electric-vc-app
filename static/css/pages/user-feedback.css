@@ -1,0 +1,508 @@
+
+/* ==========================================
+   USER FEEDBACK PAGE
+========================================== */
+
+.feedback-user-page {
+    max-width: var(--content-width, 1180px);
+    margin: 0 auto;
+    padding: 25px 0 45px;
+    color: var(--text-primary);
+}
+
+.user-feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.user-feedback-eyebrow {
+    display: inline-block;
+    color: var(--accent-color);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.user-feedback-header h2 {
+    color: var(--text-primary);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.user-feedback-header p {
+    color: var(--text-secondary);
+    font-size: .88rem;
+    margin: 0;
+}
+
+.feedback-header-icon {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 1.6rem;
+}
+
+/* Main layout */
+
+.user-feedback-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.user-feedback-form-card,
+.feedback-side-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg, 18px);
+}
+
+.user-feedback-form-card {
+    padding: 25px;
+}
+
+.user-feedback-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.feedback-heading-icon,
+.feedback-side-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 1rem;
+}
+
+.user-feedback-card-heading h5 {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.user-feedback-card-heading p {
+    color: var(--text-secondary);
+    font-size: .77rem;
+    margin: 0;
+}
+
+/* Form fields */
+
+.user-feedback-field {
+    margin-bottom: 22px;
+}
+
+.user-feedback-field label,
+.user-rating-label {
+    display: block;
+    color: var(--text-primary);
+    font-size: .84rem;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.user-feedback-field label span,
+.user-rating-label span {
+    color: #f87171;
+}
+
+.user-feedback-field .form-control,
+.user-feedback-field .form-select {
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-size: .84rem;
+}
+
+.user-feedback-field .form-control:focus,
+.user-feedback-field .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--surface-soft);
+    outline: none;
+}
+
+.user-feedback-field .form-select option {
+    background: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.user-feedback-field textarea.form-control {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.user-feedback-field textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: .75;
+}
+
+.feedback-field-hint {
+    display: block;
+    color: var(--text-secondary);
+    font-size: .7rem;
+    margin-top: 7px;
+}
+
+/* Star rating */
+
+.user-rating-section {
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--surface-soft);
+    text-align: center;
+}
+
+.user-rating-label {
+    margin-bottom: 13px;
+}
+
+.user-star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 9px;
+}
+
+.user-star-rating input {
+    display: none;
+}
+
+.user-star-rating label {
+    color: var(--text-secondary);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color .15s ease, transform .15s ease;
+}
+
+.user-star-rating label:hover,
+.user-star-rating label:hover ~ label,
+.user-star-rating input:checked ~ label {
+    color: #f5b942;
+}
+
+.user-star-rating label:hover {
+    transform: scale(1.12);
+}
+
+.user-rating-feedback {
+    color: var(--text-secondary);
+    font-size: .76rem;
+    margin: 12px 0 0;
+}
+
+.user-rating-feedback.selected {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+/* Submit button */
+
+.user-feedback-submit {
+    width: 100%;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--accent-color);
+    color: #17220f;
+    font-size: .87rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.user-feedback-submit:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+.feedback-submit-arrow {
+    margin-left: auto;
+}
+
+/* Side panel */
+
+.feedback-side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feedback-side-card {
+    padding: 21px;
+}
+
+.feedback-side-icon {
+    margin-bottom: 16px;
+}
+
+.feedback-side-card h5 {
+    color: var(--text-primary);
+    font-size: .95rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.feedback-side-card p {
+    color: var(--text-secondary);
+    font-size: .78rem;
+    line-height: 1.7;
+    margin-bottom: 17px;
+}
+
+.feedback-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: .75rem;
+}
+
+.feedback-benefit i {
+    color: var(--success-color);
+    margin-top: 2px;
+}
+
+.feedback-tip-card {
+    background: var(--surface-soft);
+}
+
+/* My Reviews */
+
+.my-feedback-section {
+    margin-top: 35px;
+}
+
+.my-feedback-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.my-feedback-heading h4 {
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.my-feedback-heading p {
+    color: var(--text-secondary);
+    font-size: .8rem;
+    margin: 0;
+}
+
+.my-feedback-count {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--card-bg);
+    color: var(--accent-color);
+    font-size: .75rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.my-feedback-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.my-feedback-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.my-feedback-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.my-feedback-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.my-feedback-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.my-feedback-top h6 {
+    color: var(--text-primary);
+    font-size: .9rem;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.my-feedback-date {
+    color: var(--text-secondary);
+    font-size: .7rem;
+}
+
+.my-feedback-date i {
+    margin-right: 4px;
+}
+
+.my-feedback-rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--text-primary);
+    font-size: .72rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.my-feedback-rating-badge i,
+.my-feedback-stars .active {
+    color: #f5b942;
+}
+
+.my-feedback-stars {
+    display: flex;
+    gap: 4px;
+    margin: 10px 0 8px;
+    font-size: .76rem;
+}
+
+.my-feedback-stars .inactive {
+    color: var(--border-color);
+}
+
+.my-feedback-comment {
+    color: var(--text-secondary);
+    font-size: .8rem;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.my-feedback-no-comment {
+    color: var(--text-secondary);
+    font-size: .75rem;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .user-feedback-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-side-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .feedback-user-page {
+        padding: 17px 0 30px;
+    }
+
+    .user-feedback-header {
+        align-items: flex-start;
+    }
+
+    .feedback-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .user-feedback-form-card {
+        padding: 18px;
+    }
+
+    .feedback-side-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .my-feedback-heading {
+        align-items: flex-start;
+    }
+
+    .my-feedback-item {
+        padding: 15px;
+        gap: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .user-feedback-header {
+        gap: 8px;
+    }
+
+    .user-feedback-form-card {
+        padding: 14px;
+    }
+
+    .user-star-rating {
+        gap: 5px;
+    }
+
+    .user-star-rating label {
+        font-size: 1.75rem;
+    }
+
+    .my-feedback-top {
+        flex-direction: column;
+    }
+}

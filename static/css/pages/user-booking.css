@@ -1,0 +1,775 @@
+
+/* =========================================
+   USER BOOKING PAGE
+========================================= */
+
+.booking-page {
+    max-width: 1180px;
+    margin: auto;
+    padding: 25px 18px 45px;
+    color: var(--text-primary);
+}
+
+.booking-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.booking-eyebrow {
+    color: var(--accent-color);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.booking-page-header h2 {
+    font-size: clamp(25px, 4vw, 32px);
+    font-weight: 800;
+    margin: 7px 0;
+}
+
+.booking-page-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.booking-header-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 27px;
+}
+
+.booking-steps {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 21px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+}
+
+.booking-step {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    opacity: .48;
+}
+
+.booking-step.active {
+    opacity: 1;
+}
+
+.booking-step > span {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.booking-step strong,
+.booking-step small {
+    display: block;
+}
+
+.booking-step strong {
+    font-size: 11px;
+}
+
+.booking-step small {
+    margin-top: 3px;
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+.booking-step-divider {
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.booking-filter-card,
+.booking-form-card,
+.selected-branch-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 23px;
+    margin-bottom: 22px;
+}
+
+.booking-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.booking-heading-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+}
+
+.booking-section-heading h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.booking-section-heading p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.booking-filter-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 15px;
+}
+
+.booking-field {
+    min-width: 0;
+}
+
+.booking-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.booking-field label span {
+    color: #f87171;
+}
+
+.booking-input-wrap {
+    position: relative;
+}
+
+.booking-input-wrap > i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    color: var(--accent-color);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.booking-input-wrap .form-control,
+.booking-input-wrap .form-select {
+    width: 100%;
+    min-height: 45px;
+    padding-left: 37px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.booking-input-wrap .form-control:focus,
+.booking-input-wrap .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--surface-soft);
+}
+
+.booking-filter-btn,
+.booking-confirm-btn {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent-color);
+    color: #17210f;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.booking-filter-btn:hover,
+.booking-confirm-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* Branch cards */
+
+.branch-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0 18px;
+}
+
+.branch-list-heading h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.branch-list-heading p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin: 0;
+}
+
+.branch-count {
+    white-space: nowrap;
+    color: var(--accent-color);
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    padding: 9px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.booking-branch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.booking-branch-card {
+    padding: 21px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    min-width: 0;
+    transition: .2s ease;
+}
+
+.booking-branch-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.branch-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.branch-card-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+.branch-availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 30px;
+    background: var(--surface-soft);
+    color: var(--success-color);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.branch-availability-badge span {
+    width: 6px;
+    height: 6px;
+    background: var(--success-color);
+    border-radius: 50%;
+}
+
+.booking-branch-card h4 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.branch-location {
+    display: flex;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin: 0 0 20px;
+}
+
+.branch-location i {
+    color: var(--accent-color);
+    margin-top: 2px;
+}
+
+.branch-slot-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.branch-slot-breakdown > div {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    background: var(--surface-soft);
+}
+
+.branch-slot-breakdown i {
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+.branch-slot-breakdown span {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.branch-slot-breakdown strong {
+    font-size: 15px;
+}
+
+.branch-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 17px;
+    margin-top: 17px;
+    border-top: 1px solid var(--border-color);
+}
+
+.branch-card-footer small,
+.branch-card-footer strong {
+    display: block;
+}
+
+.branch-card-footer small {
+    font-size: 9px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.branch-card-footer strong {
+    font-size: 12px;
+}
+
+.branch-book-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    background: var(--accent-color);
+    color: #17210f;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.branch-book-btn:hover {
+    color: #17210f;
+    filter: brightness(1.08);
+}
+
+/* Selected branch */
+
+.selected-branch-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.selected-branch-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+}
+
+.selected-branch-icon {
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 22px;
+}
+
+.selected-branch-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.selected-branch-name h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.selected-branch-name p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.selected-branch-name p i {
+    color: var(--accent-color);
+}
+
+.selected-branch-badge {
+    padding: 8px 12px;
+    color: var(--success-color);
+    background: var(--surface-soft);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.selected-branch-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 17px 22px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.selected-branch-meta > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.selected-branch-meta > div > i {
+    color: var(--accent-color);
+    font-size: 17px;
+}
+
+.selected-branch-meta small,
+.selected-branch-meta strong {
+    display: block;
+}
+
+.selected-branch-meta small {
+    color: var(--text-secondary);
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.selected-branch-meta strong {
+    font-size: 12px;
+}
+
+.selected-availability {
+    padding: 20px 22px;
+}
+
+.availability-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.availability-heading strong {
+    font-size: 13px;
+}
+
+.availability-heading span {
+    color: var(--success-color);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.availability-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.availability-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-soft);
+}
+
+.availability-item-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--card-bg);
+    color: var(--accent-color);
+}
+
+.availability-item small,
+.availability-item strong,
+.availability-item span {
+    display: block;
+}
+
+.availability-item small {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.availability-item strong {
+    font-size: 22px;
+    margin: 3px 0;
+}
+
+.availability-item span {
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+/* Booking form */
+
+.booking-form-card {
+    margin-top: 22px;
+}
+
+.booking-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.booking-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 13px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.booking-form-notice i {
+    color: var(--accent-color);
+    margin-top: 2px;
+}
+
+.booking-confirm-btn {
+    width: 100%;
+    min-height: 49px;
+}
+
+.booking-confirm-btn i:last-child {
+    margin-left: auto;
+}
+
+/* Empty state */
+
+.booking-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--card-bg);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.booking-empty-state > div {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    background: var(--surface-soft);
+    color: var(--accent-color);
+    font-size: 25px;
+}
+
+.booking-empty-state h4 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.booking-empty-state p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.booking-empty-state a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--accent-color);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .booking-filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .booking-filter-btn {
+        grid-column: 1 / -1;
+    }
+
+    .booking-branch-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .booking-page {
+        padding: 18px 12px 30px;
+    }
+
+    .booking-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .booking-steps {
+        padding: 13px;
+        gap: 7px;
+    }
+
+    .booking-step {
+        gap: 6px;
+    }
+
+    .booking-step > span {
+        width: 29px;
+        height: 29px;
+        font-size: 9px;
+    }
+
+    .booking-step strong {
+        font-size: 9px;
+    }
+
+    .booking-step small {
+        display: none;
+    }
+
+    .booking-filter-card,
+    .booking-form-card {
+        padding: 17px;
+    }
+
+    .booking-filter-form,
+    .booking-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .selected-branch-top {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .selected-branch-name {
+        flex-basis: calc(100% - 70px);
+    }
+
+    .selected-branch-badge {
+        margin-left: 68px;
+    }
+
+    .selected-branch-meta {
+        grid-template-columns: 1fr;
+        padding: 15px 17px;
+    }
+
+    .selected-availability {
+        padding: 17px;
+    }
+
+    .availability-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .branch-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .branch-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .branch-book-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .booking-step-divider {
+        min-width: 8px;
+    }
+
+    .booking-step strong {
+        font-size: 8px;
+    }
+
+    .branch-slot-breakdown > div {
+        grid-template-columns: auto 1fr;
+    }
+
+    .branch-slot-breakdown strong {
+        grid-column: 2;
+    }
+
+    .availability-heading {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,327 @@
+
+/* =========================================
+   ADMIN SLOT MONITORING
+========================================= */
+
+.slot-monitor-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 20px 45px;
+}
+
+.slot-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.slot-eyebrow {
+    color: var(--accent-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.slot-page-header h2 {
+    color: var(--text-primary);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    margin: 7px 0;
+}
+
+.slot-page-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.slot-header-icon,
+.slot-status-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+    background: var(--surface-soft);
+    color: var(--accent-color);
+}
+
+.slot-header-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    font-size: 23px;
+}
+
+.slot-section-card {
+    padding: 22px;
+    margin-bottom: 22px;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.slot-section-header,
+.slot-heading-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.slot-section-header {
+    margin-bottom: 20px;
+}
+
+.slot-heading-group {
+    justify-content: flex-start;
+}
+
+.slot-status-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.occupied-icon {
+    color: #f59e0b;
+}
+
+.confirmed-icon {
+    color: var(--success-color);
+}
+
+.availability-icon {
+    color: var(--accent-color);
+}
+
+.slot-section-header h4 {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.slot-section-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin: 0;
+}
+
+.slot-section-label {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.occupied-label {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, .1);
+}
+
+.confirmed-label {
+    color: var(--success-color);
+    background: rgba(134, 201, 74, .1);
+}
+
+.availability-label {
+    color: var(--accent-color);
+    background: var(--surface-soft);
+}
+
+.slot-table {
+    color: var(--text-primary);
+    font-size: 12px;
+    vertical-align: middle;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.slot-table thead th {
+    padding: 13px 12px;
+    color: var(--text-secondary);
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.slot-table tbody td {
+    padding: 14px 12px;
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.slot-table tbody tr:hover {
+    background: var(--surface-soft);
+}
+
+.slot-primary-text {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+}
+
+.vehicle-type-badge,
+.slot-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.vehicle-type-badge {
+    color: var(--accent-color);
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+}
+
+.slot-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.slot-user i {
+    color: var(--accent-color);
+}
+
+.pending-status {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, .1);
+}
+
+.occupied-status {
+    color: #f87171;
+    background: rgba(248, 113, 113, .1);
+}
+
+.slot-action-btn {
+    padding: 7px 11px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.confirm-action {
+    color: #15210d;
+    background: var(--accent-color);
+}
+
+.confirm-action:hover {
+    color: #15210d;
+    filter: brightness(1.08);
+}
+
+.release-action {
+    color: #fff;
+    background: #287b50;
+}
+
+.release-action:hover {
+    color: #fff;
+    background: #216641;
+}
+
+.availability-count,
+.availability-total {
+    display: inline-grid;
+    min-width: 31px;
+    height: 28px;
+    padding: 0 8px;
+    place-items: center;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.availability-count {
+    color: var(--accent-color);
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+}
+
+.availability-total {
+    color: #15210d;
+    background: var(--accent-color);
+}
+
+.slot-empty-state {
+    padding: 28px 12px !important;
+    text-align: center;
+    color: var(--text-secondary) !important;
+}
+
+.slot-empty-state i {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 22px;
+    opacity: .65;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .slot-monitor-page {
+        padding: 20px 12px 35px;
+    }
+
+    .slot-page-header {
+        margin-bottom: 20px;
+    }
+
+    .slot-header-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .slot-section-card {
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .slot-section-header h4 {
+        font-size: 14px;
+    }
+
+    .slot-section-header p {
+        font-size: 11px;
+    }
+
+    .slot-status-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .slot-table {
+        min-width: 720px;
+    }
+
+    .availability-table {
+        min-width: 680px;
+    }
+}
+
+@media (max-width: 380px) {
+    .slot-section-card {
+        padding: 12px;
+    }
+
+    .slot-section-label {
+        padding: 5px 8px;
+        font-size: 9px;
+    }
+}

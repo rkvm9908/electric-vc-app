@@ -1,0 +1,217 @@
+
+/* =========================================
+   EV CHARGE — FOOTER STYLES
+   Footer layout, branding and responsive
+========================================= */
+
+/* Footer container */
+
+.ev-footer {
+    margin-top: 55px;
+    padding: 48px 0 0;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Footer main layout */
+
+.ev-footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 35px;
+    padding-bottom: 38px;
+}
+
+/* Brand section */
+
+.ev-footer-brand {
+    max-width: 330px;
+}
+
+.ev-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-decoration: none;
+    margin-bottom: 17px;
+}
+
+.ev-footer-logo > span:last-child > span {
+    color: var(--accent-color);
+}
+
+.ev-footer-logo:hover {
+    color: var(--text-primary);
+}
+
+.ev-footer-logo-icon {
+    font-size: 1rem;
+}
+
+.ev-footer-brand > p,
+.ev-footer-info > p {
+    color: var(--text-secondary);
+    font-size: .82rem;
+    line-height: 1.8;
+    margin: 0 0 17px;
+}
+
+.ev-footer-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-color);
+    font-size: .77rem;
+    font-weight: 700;
+}
+
+/* Footer columns */
+
+.ev-footer-column h6 {
+    color: var(--text-primary);
+    font-size: .9rem;
+    font-weight: 800;
+    margin: 5px 0 20px;
+}
+
+.ev-footer-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ev-footer-column li,
+.ev-footer-column li a,
+.ev-footer-column li span {
+    color: var(--text-secondary);
+    font-size: .79rem;
+    line-height: 1.5;
+}
+
+.ev-footer-column li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.ev-footer-column li a:hover {
+    color: var(--accent-color);
+}
+
+.ev-footer-column li i {
+    width: 16px;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+/* Footer highlight card */
+
+.ev-footer-highlight {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-soft);
+}
+
+.ev-footer-highlight > i {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.ev-footer-highlight strong,
+.ev-footer-highlight span {
+    display: block;
+}
+
+.ev-footer-highlight strong {
+    color: var(--text-primary);
+    font-size: .82rem;
+    margin-bottom: 3px;
+}
+
+.ev-footer-highlight span {
+    color: var(--text-secondary);
+    font-size: .75rem;
+}
+
+/* Footer bottom */
+
+.ev-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.ev-footer-bottom p,
+.ev-footer-bottom-right {
+    color: var(--text-secondary);
+    font-size: .74rem;
+    margin: 0;
+}
+
+.ev-footer-bottom-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ev-footer-bottom-right i {
+    color: #f87171;
+}
+
+/* Responsive footer */
+
+@media (max-width: 1199px) {
+    .ev-footer-main {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 991px) {
+    .ev-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+@media (max-width: 575px) {
+    .ev-footer {
+        margin-top: 35px;
+        padding-top: 35px;
+    }
+
+    .ev-footer-main {
+        grid-template-columns: 1fr;
+        gap: 27px;
+        padding-bottom: 28px;
+    }
+
+    .ev-footer-brand {
+        max-width: 100%;
+    }
+
+    .ev-footer-column h6 {
+        margin-bottom: 13px;
+    }
+
+    .ev-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

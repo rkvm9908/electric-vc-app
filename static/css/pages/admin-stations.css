@@ -1,0 +1,393 @@
+
+/* =========================================
+   ADMIN STATIONS MANAGEMENT
+========================================= */
+
+.stations-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 20px 45px;
+}
+
+.stations-page-header,
+.station-record-heading,
+.station-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.stations-page-header {
+    margin-bottom: 28px;
+}
+
+.stations-eyebrow {
+    color: var(--accent-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.stations-page-header h2 {
+    color: var(--text-primary);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    margin: 7px 0;
+}
+
+.stations-page-header p,
+.station-section-heading p,
+.station-record-heading p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.stations-header-icon,
+.station-heading-icon,
+.station-table-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--accent-color);
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+}
+
+.stations-header-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    font-size: 23px;
+}
+
+.stations-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.65fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.stations-forms,
+.stations-records {
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+}
+
+.station-form-card,
+.station-record-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 23px;
+    min-width: 0;
+    box-shadow: var(--shadow-soft);
+}
+
+.station-section-heading {
+    justify-content: flex-start;
+    margin-bottom: 23px;
+}
+
+.station-heading-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.branch-heading-icon {
+    color: #f59e0b;
+}
+
+.station-section-heading h4,
+.station-record-heading h4 {
+    color: var(--text-primary);
+    font-size: 17px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.station-form-card .form-label {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+.station-form-card .form-control,
+.station-form-card .form-select {
+    min-height: 43px;
+    color: var(--text-primary);
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.station-form-card .form-control:focus,
+.station-form-card .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--surface-soft);
+}
+
+.station-map-wrapper {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-top: 5px;
+}
+
+.station-map-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    background: var(--surface-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.station-map-heading i {
+    color: var(--accent-color);
+}
+
+.station-map {
+    width: 100%;
+    height: 240px;
+}
+
+.station-map-hint {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin: 10px 0 17px;
+}
+
+.station-map-hint i {
+    color: var(--accent-color);
+    margin-right: 5px;
+}
+
+.station-submit {
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.station-record-heading {
+    margin-bottom: 20px;
+}
+
+.station-record-heading h4 i {
+    color: var(--accent-color);
+}
+
+.station-table {
+    color: var(--text-primary);
+    font-size: 12px;
+    vertical-align: middle;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.station-table thead th {
+    color: var(--text-secondary);
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    padding: 13px 12px;
+    text-transform: uppercase;
+}
+
+.station-table tbody td {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+    padding: 14px 12px;
+}
+
+.station-table tbody tr:hover {
+    background: var(--surface-soft);
+}
+
+.station-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+}
+
+.station-table-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.station-edit-btn {
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.slot-count {
+    display: inline-grid;
+    min-width: 29px;
+    height: 27px;
+    place-items: center;
+    padding: 0 7px;
+    color: var(--accent-color);
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 750;
+}
+
+.branch-price {
+    display: grid;
+    gap: 4px;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .stations-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stations-forms {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+@media (max-width: 767px) {
+    .stations-page {
+        padding: 20px 12px 35px;
+    }
+
+    .stations-page-header {
+        margin-bottom: 20px;
+    }
+
+    .stations-header-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .stations-forms {
+        grid-template-columns: 1fr;
+    }
+
+    .station-form-card,
+    .station-record-card {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .station-map {
+        height: 210px;
+    }
+
+    .station-record-heading h4 {
+        font-size: 15px;
+    }
+
+    .station-table {
+        min-width: 540px;
+    }
+
+    .branch-table {
+        min-width: 900px;
+    }
+}
+
+@media (max-width: 380px) {
+    .station-form-card,
+    .station-record-card {
+        padding: 13px;
+    }
+}
+
+/* ==========================================
+   EDIT STATION & EDIT BRANCH
+========================================== */
+
+.row.justify-content-center > .col-md-6 > .card,
+.row.justify-content-center > .col-md-8 > .card {
+    padding: 28px !important;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-soft);
+}
+
+.row.justify-content-center > .col-md-6 > .card h3,
+.row.justify-content-center > .col-md-8 > .card h3 {
+    margin-bottom: 24px !important;
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.row.justify-content-center > .col-md-6 > .card .form-label,
+.row.justify-content-center > .col-md-8 > .card .form-label {
+    color: var(--text-primary);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.row.justify-content-center > .col-md-6 > .card .form-control,
+.row.justify-content-center > .col-md-8 > .card .form-control {
+    min-height: 44px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-color);
+    color: var(--text-primary);
+    font-size: .85rem;
+}
+
+.row.justify-content-center > .col-md-6 > .card .form-control:focus,
+.row.justify-content-center > .col-md-8 > .card .form-control:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--surface-soft);
+}
+
+#map-picker {
+    overflow: hidden;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+}
+
+.row.justify-content-center > .col-md-6 > .card .btn,
+.row.justify-content-center > .col-md-8 > .card .btn {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: .82rem;
+    font-weight: 750;
+}
+
+@media (max-width: 575px) {
+    .row.justify-content-center > .col-md-6 > .card,
+    .row.justify-content-center > .col-md-8 > .card {
+        padding: 18px !important;
+    }
+
+    .row.justify-content-center > .col-md-6 > .card h3,
+    .row.justify-content-center > .col-md-8 > .card h3 {
+        font-size: 1.15rem;
+    }
+
+    #map-picker {
+        height: 240px !important;
+    }
+}

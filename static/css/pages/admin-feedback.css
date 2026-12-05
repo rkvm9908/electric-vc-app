@@ -1,0 +1,311 @@
+
+/* =========================================
+   ADMIN FEEDBACK MANAGEMENT
+========================================= */
+
+.feedback-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 20px 45px;
+}
+
+.feedback-page-header,
+.feedback-reviews-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.feedback-page-header {
+    margin-bottom: 25px;
+}
+
+.feedback-eyebrow {
+    color: var(--accent-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.feedback-page-header h2 {
+    color: var(--text-primary);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    margin: 7px 0;
+}
+
+.feedback-page-header p,
+.feedback-reviews-heading p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.feedback-header-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    color: var(--accent-color);
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    font-size: 23px;
+}
+
+.feedback-overview-card,
+.feedback-reviews-card {
+    padding: 24px;
+    margin-bottom: 22px;
+    min-width: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.feedback-rating-overview {
+    display: grid;
+    grid-template-columns: minmax(200px, .8fr) minmax(0, 1.5fr);
+    gap: 35px;
+    align-items: center;
+}
+
+.feedback-rating-main {
+    text-align: center;
+    padding: 12px;
+    border-right: 1px solid var(--border-color);
+}
+
+.feedback-overview-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.feedback-rating-main h1 {
+    color: var(--accent-color);
+    font-size: clamp(48px, 6vw, 68px);
+    font-weight: 850;
+    line-height: 1;
+    margin: 14px 0 10px;
+}
+
+.feedback-stars {
+    color: #f5b942;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.feedback-rating-main p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+.feedback-distribution h4 {
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+.rating-distribution-row {
+    display: grid;
+    grid-template-columns: 15px 15px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.rating-number,
+.rating-percentage {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.rating-row-star {
+    color: #f5b942;
+    font-size: 11px;
+}
+
+.rating-progress {
+    height: 8px;
+    overflow: hidden;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+}
+
+.rating-progress-fill {
+    height: 100%;
+    background: #f5b942;
+    border-radius: inherit;
+}
+
+.rating-percentage {
+    text-align: right;
+}
+
+.feedback-reviews-heading {
+    margin-bottom: 20px;
+}
+
+.feedback-reviews-heading h4 {
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.feedback-review-count {
+    padding: 8px 12px;
+    color: var(--accent-color);
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.feedback-table {
+    color: var(--text-primary);
+    font-size: 12px;
+    vertical-align: middle;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.feedback-table thead th {
+    padding: 13px 12px;
+    color: var(--text-secondary);
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.feedback-table tbody td {
+    padding: 15px 12px;
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.feedback-table tbody tr:hover {
+    background: var(--surface-soft);
+}
+
+.feedback-user-name {
+    color: var(--text-primary) !important;
+    font-weight: 750;
+}
+
+.feedback-rating-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    color: #f5b942;
+    background: rgba(245, 185, 66, .1);
+    border-radius: 8px;
+    font-weight: 750;
+}
+
+.feedback-comment {
+    max-width: 260px;
+    white-space: normal;
+    line-height: 1.6;
+}
+
+.feedback-date {
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.feedback-empty-state {
+    padding: 40px 12px !important;
+    text-align: center;
+}
+
+.feedback-empty-state i {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.feedback-empty-state strong,
+.feedback-empty-state span {
+    display: block;
+}
+
+.feedback-empty-state strong {
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.feedback-empty-state span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .feedback-page {
+        padding: 20px 12px 35px;
+    }
+
+    .feedback-page-header {
+        margin-bottom: 20px;
+    }
+
+    .feedback-header-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .feedback-overview-card,
+    .feedback-reviews-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .feedback-rating-overview {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .feedback-rating-main {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 22px;
+    }
+
+    .feedback-reviews-heading h4 {
+        font-size: 16px;
+    }
+
+    .feedback-table {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 380px) {
+    .feedback-overview-card,
+    .feedback-reviews-card {
+        padding: 12px;
+    }
+
+    .feedback-review-count {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+}
