@@ -16,3 +16,4 @@ Werkzeug
 python-dotenv
 psycopg2-binary
 cloudinary==1.40.0
+Flask-WTF

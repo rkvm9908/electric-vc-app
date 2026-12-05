@@ -62,7 +62,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Booking Date</label>
-                    <input type="date" name="booking_date" class="form-control" required>
+                    <input type="date" name="booking_date" class="form-control" required min="{{ today }}" max="{{ max_date }}">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Booking Time</label>

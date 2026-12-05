@@ -3,8 +3,33 @@ from flask_login import login_user, login_required, current_user, logout_user
 from sqlalchemy import func
 from models import db, User, Station, Slot, Branch, Booking, Feedback
 from datetime import datetime, time
+from utils.helpers import admin_required, safe_int, safe_float
+from services.booking_service import expire_finished_bookings
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
+
+# =========================
+# ADMIN ROLE PROTECTION
+# =========================
+
+@admin_bp.before_request
+def protect_admin_routes():
+
+    # Legacy login URL
+    if request.endpoint == 'admin.login':
+        return None
+
+    # Authentication check
+    if not current_user.is_authenticated:
+        flash('Please login to continue.', 'warning')
+        return redirect(url_for('login'))
+
+    # Role check
+    if current_user.role != 'admin':
+        flash('Admin access only.', 'danger')
+        return redirect(url_for('user.dashboard'))
+
+    return None
 
 # =========================
 # ADMIN AUTH
@@ -23,13 +48,13 @@ def login():
             flash("Invalid admin credentials.", "danger")
             return redirect(url_for('admin.login'))
 
-    return render_template('admin/login.html')
+    return redirect(url_for('login')) 
 
 # =========================
 # DASHBOARD (STATS)
 # =========================
 @admin_bp.route('/dashboard')
-@login_required
+@admin_required
 def dashboard():
     if current_user.role != 'admin':
         flash("Unauthorized access.", "danger")
@@ -49,43 +74,50 @@ def dashboard():
 # STATION MANAGEMENT
 # =========================
 @admin_bp.route('/stations', methods=['GET', 'POST'])
-@login_required
+@admin_required
 def stations():
     if request.method == 'POST':
         form_type = request.form.get('form_type', 'station')
 
         if form_type == 'branch':
             station_id = request.form.get('branch_station_id')
-            branch_name = request.form.get('branch_name')
-            branch_location = request.form.get('branch_location')
-            branch_lat = request.form.get('branch_latitude')
-            branch_lng = request.form.get('branch_longitude')
-            branch_2w = int(request.form.get('branch_slots_2w', 0))
-            branch_4w = int(request.form.get('branch_slots_4w', 0))
-            branch_open_time_str = request.form.get('branch_open_time')
-            branch_close_time_str = request.form.get('branch_close_time')
+            branch_name = (request.form.get('branch_name') or '').strip()
+            branch_location = (request.form.get('branch_location') or '').strip()
 
             if not station_id or not branch_name:
                 flash('Please choose a station and enter a branch name.', 'danger')
                 return redirect(url_for('admin.stations'))
 
-            branch_station = Station.query.get(station_id)
+            try:
+                branch_station = Station.query.get(int(station_id))
+                branch_lat = safe_float(request.form.get('branch_latitude'), None, -90, 90)
+                branch_lng = safe_float(request.form.get('branch_longitude'), None, -180, 180)
+                branch_2w = safe_int(request.form.get('branch_slots_2w'), 0, 0, 200)
+                branch_4w = safe_int(request.form.get('branch_slots_4w'), 0, 0, 200)
+                branch_price_2w = safe_float(request.form.get('branch_price_2w'), 20.0, 0, 100000)
+                branch_price_4w = safe_float(request.form.get('branch_price_4w'), 50.0, 0, 100000)
+                open_str = request.form.get('branch_open_time')
+                close_str = request.form.get('branch_close_time')
+                branch_open_time = time.fromisoformat(open_str) if open_str else time(6, 0)
+                branch_close_time = time.fromisoformat(close_str) if close_str else time(22, 0)
+            except ValueError:
+                flash('Invalid number or time in the branch form. Please check the values.', 'danger')
+                return redirect(url_for('admin.stations'))
+
             if not branch_station:
                 flash('Selected station not found.', 'danger')
                 return redirect(url_for('admin.stations'))
 
-            from datetime import time
-            branch_open_time = time.fromisoformat(branch_open_time_str) if branch_open_time_str else time(6, 0)
-            branch_close_time = time.fromisoformat(branch_close_time_str) if branch_close_time_str else time(22, 0)
+            if branch_open_time >= branch_close_time:
+                flash('Closing time must be after opening time.', 'danger')
+                return redirect(url_for('admin.stations'))
 
-            branch_price_2w = float(request.form.get('branch_price_2w', 20.0))
-            branch_price_4w = float(request.form.get('branch_price_4w', 50.0))
             new_branch = Branch(
                 station_id=branch_station.id,
                 name=branch_name,
                 location=branch_location,
-                latitude=float(branch_lat) if branch_lat else None,
-                longitude=float(branch_lng) if branch_lng else None,
+                latitude=branch_lat,
+                longitude=branch_lng,
                 slots_2w_total=branch_2w,
                 slots_4w_total=branch_4w,
                 price_2w_per_hour=branch_price_2w,
@@ -117,18 +149,20 @@ def stations():
             flash(f"Branch '{branch_name}' added to {branch_station.name}.", 'success')
             return redirect(url_for('admin.stations'))
 
-        name = request.form.get('name')
-        location = request.form.get('location')  # TN Location
-        lat = request.form.get('latitude')
-        lng = request.form.get('longitude')
+        name = (request.form.get('name') or '').strip()
+        location = (request.form.get('location') or '').strip()  # TN Location
+        try:
+            lat = safe_float(request.form.get('latitude'), None, -90, 90)
+            lng = safe_float(request.form.get('longitude'), None, -180, 180)
+        except ValueError:
+            flash('Latitude/longitude is invalid.', 'danger')
+            return redirect(url_for('admin.stations'))
 
-        new_station = Station(
-            name=name,
-            location=location,
-            latitude=float(lat) if lat else None,
-            longitude=float(lng) if lng else None
-        )
-        db.session.add(new_station)
+        if not name or not location:
+            flash('Station name and location are required.', 'danger')
+            return redirect(url_for('admin.stations'))
+
+        db.session.add(Station(name=name, location=location, latitude=lat, longitude=lng))
         db.session.commit()
         flash(f"Station '{name}' added successfully.", "success")
         return redirect(url_for('admin.stations'))
@@ -138,53 +172,137 @@ def stations():
     return render_template('admin/stations.html', stations=all_stations, branches=all_branches)
 
 @admin_bp.route('/edit_station/<int:station_id>', methods=['GET', 'POST'])
-@login_required
+@admin_required
 def edit_station(station_id):
     station = Station.query.get_or_404(station_id)
     if request.method == 'POST':
-        station.name = request.form.get('name')
-        station.location = request.form.get('location')
-        station.latitude = float(request.form.get('latitude')) if request.form.get('latitude') else None
-        station.longitude = float(request.form.get('longitude')) if request.form.get('longitude') else None
+        name = (request.form.get('name') or '').strip()
+        location = (request.form.get('location') or '').strip()
+        try:
+            lat = safe_float(request.form.get('latitude'), None, -90, 90)
+            lng = safe_float(request.form.get('longitude'), None, -180, 180)
+        except ValueError:
+            flash('Latitude/longitude is invalid.', 'danger')
+            return redirect(url_for('admin.edit_station', station_id=station.id))
+
+        if not name or not location:
+            flash('Station name and location are required.', 'danger')
+            return redirect(url_for('admin.edit_station', station_id=station.id))
+
+        station.name = name
+        station.location = location
+        station.latitude = lat
+        station.longitude = lng
         db.session.commit()
         flash(f"Station '{station.name}' updated.", "success")
         return redirect(url_for('admin.stations'))
-    
+
     return render_template('admin/edit_station.html', station=station)
 
 @admin_bp.route('/delete_station/<int:station_id>', methods=['POST'])
-@login_required
+@admin_required
 def delete_station(station_id):
     station = Station.query.get_or_404(station_id)
-    if current_user.role != 'admin':
-        flash("Unauthorized access.", "danger")
-        return redirect(url_for('admin.login'))
-
-    Booking.query.filter_by(station_id=station.id).delete()
-    Slot.query.filter_by(station_id=station.id).delete()
-    Branch.query.filter_by(station_id=station.id).delete()
-    db.session.delete(station)
-    db.session.commit()
-    flash(f"Station '{station.name}' and its related data have been deleted.", "success")
+    station_name = station.name
+    try:
+        # Delete children first (feedback was missing earlier -> FK error on Postgres)
+        Feedback.query.filter_by(station_id=station.id).delete(synchronize_session=False)
+        Booking.query.filter_by(station_id=station.id).delete(synchronize_session=False)
+        Slot.query.filter_by(station_id=station.id).delete(synchronize_session=False)
+        Branch.query.filter_by(station_id=station.id).delete(synchronize_session=False)
+        db.session.delete(station)
+        db.session.commit()
+        flash(f"Station '{station_name}' and its related data have been deleted.", "success")
+    except Exception:
+        db.session.rollback()
+        flash("Could not delete the station. Please try again.", "danger")
     return redirect(url_for('admin.stations'))
 
+
+def sync_branch_slots(branch, slot_type, target):
+    """
+    Make the real Slot rows match the number the admin typed.
+    Returns the final number of slots (can be higher than target if some
+    slots can't be removed because they have booking history or are in use).
+    """
+    base = Slot.query.filter_by(branch_id=branch.id, type=slot_type, parent_slot_id=None)
+    current = base.count()
+
+    if target > current:
+        for index in range(current + 1, target + 1):
+            db.session.add(Slot(
+                station_id=branch.station_id,
+                branch_id=branch.id,
+                type=slot_type,
+                status='Available',
+                _branch_name=f"{branch.branch_code}-{slot_type}-{index:02d}"
+            ))
+        return target
+
+    if target < current:
+        removed = 0
+        for slot in base.filter_by(status='Available').order_by(Slot.id.desc()).all():
+            if current - removed <= target:
+                break
+            if Booking.query.filter_by(slot_id=slot.id).first():
+                continue  # has booking history, keep it
+            db.session.delete(slot)
+            removed += 1
+        return current - removed
+
+    return current
+
+
 @admin_bp.route('/edit_branch/<int:branch_id>', methods=['GET', 'POST'])
-@login_required
+@admin_required
 def edit_branch(branch_id):
     branch = Branch.query.get_or_404(branch_id)
     if request.method == 'POST':
-        branch.name = request.form.get('name')
-        branch.location = request.form.get('location')
-        branch.latitude = float(request.form.get('latitude')) if request.form.get('latitude') else None
-        branch.longitude = float(request.form.get('longitude')) if request.form.get('longitude') else None
-        branch.slots_2w_total = int(request.form.get('slots_2w', branch.slots_2w_total))
-        branch.slots_4w_total = int(request.form.get('slots_4w', branch.slots_4w_total))
-        branch.price_2w_per_hour = float(request.form.get('price_2w', branch.price_2w_per_hour))
-        branch.price_4w_per_hour = float(request.form.get('price_4w', branch.price_4w_per_hour))
-        branch.open_time = time.fromisoformat(request.form.get('open_time')) if request.form.get('open_time') else branch.open_time
-        branch.close_time = time.fromisoformat(request.form.get('close_time')) if request.form.get('close_time') else branch.close_time
+        name = (request.form.get('name') or '').strip()
+        if not name:
+            flash('Branch name is required.', 'danger')
+            return redirect(url_for('admin.edit_branch', branch_id=branch.id))
+
+        try:
+            lat = safe_float(request.form.get('latitude'), None, -90, 90)
+            lng = safe_float(request.form.get('longitude'), None, -180, 180)
+            target_2w = safe_int(request.form.get('slots_2w'), branch.slots_2w_total, 0, 200)
+            target_4w = safe_int(request.form.get('slots_4w'), branch.slots_4w_total, 0, 200)
+            price_2w = safe_float(request.form.get('price_2w'), branch.price_2w_per_hour, 0, 100000)
+            price_4w = safe_float(request.form.get('price_4w'), branch.price_4w_per_hour, 0, 100000)
+            open_str = request.form.get('open_time')
+            close_str = request.form.get('close_time')
+            open_time = time.fromisoformat(open_str) if open_str else branch.open_time
+            close_time = time.fromisoformat(close_str) if close_str else branch.close_time
+        except ValueError:
+            flash('Invalid number or time value. Please check the form.', 'danger')
+            return redirect(url_for('admin.edit_branch', branch_id=branch.id))
+
+        if open_time >= close_time:
+            flash('Closing time must be after opening time.', 'danger')
+            return redirect(url_for('admin.edit_branch', branch_id=branch.id))
+
+        branch.name = name
+        branch.location = (request.form.get('location') or '').strip()
+        branch.latitude = lat
+        branch.longitude = lng
+        branch.price_2w_per_hour = price_2w
+        branch.price_4w_per_hour = price_4w
+        branch.open_time = open_time
+        branch.close_time = close_time
+
+        # Keep the real slot rows in sync with the totals
+        final_2w = sync_branch_slots(branch, '2W', target_2w)
+        final_4w = sync_branch_slots(branch, '4W', target_4w)
+        branch.slots_2w_total = final_2w
+        branch.slots_4w_total = final_4w
         db.session.commit()
-        flash(f"Branch '{branch.name}' updated.", "success")
+
+        if final_2w != target_2w or final_4w != target_4w:
+            flash("Branch updated, but some slots could not be removed because they are in use "
+                  "or have booking history.", "warning")
+        else:
+            flash(f"Branch '{branch.name}' updated.", "success")
         return redirect(url_for('admin.stations'))
     return render_template('admin/edit_branch.html', branch=branch)
 
@@ -192,8 +310,9 @@ def edit_branch(branch_id):
 # SLOT MONITORING
 # =========================
 @admin_bp.route('/slots')
-@login_required
+@admin_required
 def slots():
+    expire_finished_bookings()
     confirm_slot = Slot.query.filter_by(status='Confirmed').all()
     occupied_slots = Slot.query.filter_by(status='Occupied').all()
 
@@ -218,59 +337,57 @@ def slots():
     )
 
 @admin_bp.route('/release_slot/<int:slot_id>', methods=['POST'])
-@login_required
+@admin_required
 def release_slot(slot_id):
-    if current_user.role != 'admin':
-        flash("Unauthorized access.", "danger")
-        return redirect(url_for('admin.login'))
-
-    # `slot` here is the PHYSICAL (parent) slot — it's the one shown in the
-    # admin slots list with status 'Occupied' / 'Confirmed'.
+    # `slot` is the PHYSICAL (parent) slot. The reservation itself is a CHILD
+    # slot row (parent_slot_id == slot.id) which moves to 'Completed'.
     slot = Slot.query.get_or_404(slot_id)
+    if slot.parent_slot_id is not None:
+        flash("Invalid slot.", "danger")
+        return redirect(url_for('admin.slots'))
 
-    # The actual reservation is stored as a separate CHILD slot row
-    # (parent_slot_id == slot.id). That child row is what should move to
-    # 'Completed' — the physical slot itself should go back to 'Available'
-    # so it can be booked again.
     child_slot = Slot.query.filter_by(
         parent_slot_id=slot.id,
         status='Booked'
     ).order_by(Slot.id.desc()).first()
-
     if child_slot:
         child_slot.status = 'Completed'
 
     slot.status = 'Available'
 
-    booking = Booking.query.filter_by(slot_id=slot.id, status='Confirmed').first()
+    # Newest active booking of this slot (a slot can have many bookings over time)
+    booking = Booking.query.filter(
+        Booking.slot_id == slot.id,
+        Booking.status.in_(['Booked', 'Confirmed'])
+    ).order_by(Booking.id.desc()).first()
     if booking:
         booking.status = 'Completed'
 
     db.session.commit()
     flash(f"Slot at {slot.station.name} has been marked as Completed and is now Available again.", "success")
     return redirect(url_for('admin.slots'))
+
+
 @admin_bp.route('/confirm_slot/<int:slot_id>', methods=['POST'])
-@login_required
+@admin_required
 def confirm_slot(slot_id):
-    if current_user.role != 'admin':
-        flash("Unauthorized access.", "danger")
-        return redirect(url_for('admin.login'))
-    
     slot = Slot.query.get_or_404(slot_id)
+    if slot.status != 'Occupied':
+        flash("Only booked (occupied) slots can be confirmed.", "danger")
+        return redirect(url_for('admin.slots'))
+
     slot.status = 'Confirmed'
-    
-    # Update associated booking if any
-    booking = Booking.query.filter_by(slot_id=slot.id, status='Booked').first()
+    booking = Booking.query.filter_by(slot_id=slot.id, status='Booked') \
+                           .order_by(Booking.id.desc()).first()
     if booking:
         booking.status = 'Confirmed'
-    
+
     db.session.commit()
     flash(f"Slot at {slot.station.name} has been marked as Confirmed.", "success")
     return redirect(url_for('admin.slots'))
 
-
 @admin_bp.route('/history')
-@login_required
+@admin_required
 def history():
     status_filter = request.args.get('status', 'Completed')
     if status_filter != 'Completed':
@@ -310,7 +427,7 @@ def history():
     )
 
 @admin_bp.route('/history/data')
-@login_required
+@admin_required
 def history_data():
     user_filter = request.args.get('user', '').strip()
     station_filter = request.args.get('station', '').strip()
@@ -325,13 +442,13 @@ def history_data():
     if date_from:
         try:
             from_dt = datetime.fromisoformat(date_from)
-            query = query.filter(Booking.scheduled_start >= from_dt)
+            query = query.filter(func.coalesce(Booking.scheduled_start, Booking.booking_time) >= from_dt)
         except ValueError:
             pass
     if date_to:
         try:
             to_dt = datetime.fromisoformat(date_to)
-            query = query.filter(Booking.scheduled_start <= datetime.combine(to_dt, time.max))
+            query = query.filter(func.coalesce(Booking.scheduled_start, Booking.booking_time) <= datetime.combine(to_dt, time.max))
         except ValueError:
             pass
 
@@ -351,7 +468,7 @@ def history_data():
     )
 
 @admin_bp.route('/history/analysis', methods=['GET', 'POST'])
-@login_required
+@admin_required
 def history_analysis():
     stations = Station.query.order_by(Station.name).all()
     users = User.query.filter_by(role='user').order_by(User.username).all()
@@ -364,8 +481,12 @@ def history_analysis():
         if not selected_station_id and not selected_user_id:
             errors.append('Please select a station or a user to analyze.')
         else:
-            selected_station = Station.query.get(int(selected_station_id)) if selected_station_id else None
-            selected_user = User.query.get(int(selected_user_id)) if selected_user_id else None
+            try:
+                selected_station = Station.query.get(int(selected_station_id)) if selected_station_id else None
+                selected_user = User.query.get(int(selected_user_id)) if selected_user_id else None
+            except ValueError:
+                selected_station = selected_user = None
+                errors.append('Invalid selection.')
 
             if selected_station_id and not selected_station:
                 errors.append('Selected station could not be found.')
@@ -444,7 +565,7 @@ def history_analysis():
 # FEEDBACK VIEW
 # =========================
 @admin_bp.route('/feedback')
-@login_required
+@admin_required
 def feedback():
     all_feedbacks = Feedback.query.order_by(Feedback.timestamp.desc()).all()
     total_count = len(all_feedbacks)
@@ -470,7 +591,7 @@ def feedback():
 # PROFILE
 # =========================
 @admin_bp.route('/profile')
-@login_required
+@admin_required
 def profile():
     return render_template('admin/profile.html')
 @admin_bp.route('/logout')

@@ -84,6 +84,11 @@
                         {% else %}
                             <span class="badge bg-danger py-2 px-3">{{ booking.status }}</span>
                         {% endif %}
+                        {% if booking.status == 'Booked' %}
+                            <form method="POST" action="{{ url_for('user.cancel_booking', booking_id=booking.id) }}" class="d-inline ms-2" onsubmit="return confirm('Cancel this booking?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                            </form>
+                        {% endif %}
                     </td>
                 </tr>
                 {% else %}
@@ -108,6 +113,11 @@ function debounce(fn, delay = 250) {
     };
 }
 
+/* escape user-controlled text before putting it into innerHTML (prevents XSS) */
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function renderUserBookings(data) {
     const tbody = document.getElementById('user-history-body');
     const resultCount = document.getElementById('user-result-count');
@@ -128,25 +138,41 @@ function renderUserBookings(data) {
         return;
     }
 
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    const cancelUrlTemplate = '{{ url_for('user.cancel_booking', booking_id=0) }}';
+
     for (const booking of data.bookings) {
+        const status = esc(booking.status);
+        let badge;
+        if (booking.status === 'Booked') {
+            badge = '<span class="badge bg-warning py-2 px-3"><i class="fas fa-clock me-1"></i>Booked</span>';
+        } else if (booking.status === 'Confirmed') {
+            badge = '<span class="badge bg-success py-2 px-3"><i class="fas fa-check-circle me-1"></i>Confirmed</span>';
+        } else if (booking.status === 'Completed') {
+            badge = '<span class="badge bg-secondary py-2 px-3"><i class="fas fa-check-circle me-1"></i>Completed</span>';
+        } else {
+            badge = '<span class="badge bg-danger py-2 px-3">' + status + '</span>';
+        }
+        const cancelUrl = cancelUrlTemplate.replace(/0$/, String(booking.id));
+        const cancelForm = booking.can_cancel
+            ? `<form method="POST" action="${esc(cancelUrl)}" class="d-inline ms-2" onsubmit="return confirm('Cancel this booking?');">
+                   <input type="hidden" name="csrf_token" value="${esc(csrfToken)}">
+                   <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+               </form>`
+            : '';
+
         tbody.insertAdjacentHTML('beforeend', `
             <tr>
-                <td class="fw-bold">${booking.booking_reference}</td>
-                <td class="fw-bold">${booking.station}</td>
-                <td><span class="badge bg-primary px-3">${booking.vehicle_type}</span></td>
-                <td class="text-secondary">${booking.scheduled_start}${booking.scheduled_end ? ' - ' + booking.scheduled_end : ''}</td>
-                <td class="fw-bold text-success">₹${booking.total_cost}</td>
-                <td>
-                    ${booking.status === 'Booked' ? '<span class="badge bg-warning py-2 px-3"><i class="fas fa-clock me-1"></i>Booked</span>' :
-                      booking.status === 'Confirmed' ? '<span class="badge bg-success py-2 px-3"><i class="fas fa-check-circle me-1"></i>Confirmed</span>' :
-                      booking.status === 'Completed' ? '<span class="badge bg-secondary py-2 px-3"><i class="fas fa-check-circle me-1"></i>Completed</span>' :
-                      '<span class="badge bg-danger py-2 px-3">' + booking.status + '</span>'}
-                </td>
+                <td class="fw-bold">${esc(booking.booking_reference)}</td>
+                <td class="fw-bold">${esc(booking.station)}</td>
+                <td><span class="badge bg-primary px-3">${esc(booking.vehicle_type)}</span></td>
+                <td class="text-secondary">${esc(booking.scheduled_start)}${booking.scheduled_end ? ' - ' + esc(booking.scheduled_end) : ''}</td>
+                <td class="fw-bold text-success">₹${esc(booking.total_cost)}</td>
+                <td>${badge}${cancelForm}</td>
             </tr>
         `);
     }
 }
-
 async function fetchUserHistory() {
     const form = document.getElementById('user-history-filter');
     const params = new URLSearchParams(new FormData(form));

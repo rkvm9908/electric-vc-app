@@ -98,7 +98,15 @@ class Slot(db.Model):
 
     parent_slot = db.relationship('Slot', remote_side=[id], backref='child_slots', uselist=False)
     user = db.relationship('User', backref='slots', foreign_keys=[user_id])
-    booking = db.relationship('Booking', backref='slot', uselist=False)
+    bookings = db.relationship('Booking', backref='slot', lazy=True, order_by='Booking.id')
+
+    @property
+    def booking(self):
+        """The current (active) booking of this slot, else the latest one."""
+        active = [b for b in self.bookings if b.status in ('Booked', 'Confirmed')]
+        if active:
+            return active[-1]
+        return self.bookings[-1] if self.bookings else None
 
     @property
     def branch_name(self):
