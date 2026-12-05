@@ -1,57 +1,194 @@
+
 {% extends "base.html" %}
 
-{% block title %}User Dashboard - EV Charge{% endblock %}
+{% block title %}My Dashboard | EV Charge{% endblock %}
 
 {% block content %}
-<div class="row align-items-center mb-5">
-    <div class="col-auto">
-        <img src="{{ current_user.profile_pic }}"
-            class="rounded-circle border border-secondary p-1" width="60" height="60" style="object-fit: cover;">
-    </div>
-    <div class="col">
-        <h2 class="mb-0">Welcome back, {{ current_user.username }}!</h2>
-        <p class="text-secondary mb-0">{{ current_user.vehicle_no }} • EV Registered</p>
-    </div>
-</div>
 
-<div class="dashboard-stats">
-    <div class="stat-card">
-        <span class="value">{{ total_bookings }}</span>
-        <span class="label">Total Bookings</span>
-    </div>
-    <div class="stat-card">
-        <span class="value">{{ active_bookings }}</span>
-        <span class="label">Active Sessions</span>
-    </div>
-    <div class="stat-card">
-        <span class="value">Tamil Nadu</span>
-        <span class="label">Primary Region</span>
-    </div>
-</div>
+<main class="user-dashboard">
 
-<div class="row mt-4">
-    <div class="col-md-6 mb-4">
-        <div class="card h-100">
-            <h3>Quick Actions</h3>
-            <div class="list-group list-group-flush bg-transparent">
-                <a href="{{ url_for('user.booking') }}" class="list-group-item bg-transparent text-primary border-secondary">
-                    <i class="fas fa-plus-circle me-2"></i>Book New Slot
-                </a>
-                <a href="{{ url_for('user.track') }}" class="list-group-item bg-transparent text-primary border-secondary">
-                    <i class="fas fa-search-location me-2"></i>Find Nearby Stations
-                </a>
-                <a href="{{ url_for('user.history') }}" class="list-group-item bg-transparent text-primary border-secondary">
-                    <i class="fas fa-history me-2"></i>View Booking History
-                </a>
+    <!-- Welcome Header -->
+    <section class="user-welcome">
+        <div class="welcome-profile">
+            <img
+                src="{{ current_user.profile_pic }}"
+                alt="Profile picture"
+                class="welcome-avatar"
+            >
+
+            <div class="welcome-text">
+                <span class="section-eyebrow">YOUR EV CHARGE SPACE</span>
+                <h1>Welcome back, {{ current_user.username }}!</h1>
+                <p>
+                    <i class="fas fa-car-side"></i>
+                    {{ current_user.vehicle_no }}
+                    <span class="welcome-separator">•</span>
+                    EV Registered
+                </p>
             </div>
         </div>
-    </div>
-    <div class="col-md-6 mb-4">
-        <div class="card h-100 d-flex flex-column justify-content-center align-items-center text-center">
-            <i class="fas fa-leaf fa-3x mb-3" style="color: var(--success-color);"></i>
-            <h3>Your Impact</h3>
-            <p class="text-secondary">You've saved roughly 150kg of CO2 by using EV charging!</p>
+
+        <a href="{{ url_for('user.booking') }}" class="dashboard-header-btn">
+            <i class="fas fa-plus"></i>
+            New Booking
+        </a>
+    </section>
+
+    <!-- Statistics -->
+    <section class="user-stats-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-eyebrow">YOUR ACTIVITY</span>
+                <h2>Charging overview</h2>
+            </div>
         </div>
-    </div>
-</div>
+
+        <div class="user-dashboard-stats">
+
+            <article class="user-stat-card">
+                <div class="user-stat-top">
+                    <span class="user-stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </span>
+                    <span class="user-stat-tag">ALL TIME</span>
+                </div>
+
+                <span class="user-stat-value">{{ total_bookings }}</span>
+                <span class="user-stat-label">Total Bookings</span>
+                <p>Your complete booking activity</p>
+            </article>
+
+            <article class="user-stat-card">
+                <div class="user-stat-top">
+                    <span class="user-stat-icon">
+                        <i class="fas fa-charging-station"></i>
+                    </span>
+                    <span class="user-stat-tag">CURRENT</span>
+                </div>
+
+                <span class="user-stat-value">{{ active_bookings }}</span>
+                <span class="user-stat-label">Active Sessions</span>
+                <p>Your ongoing charging activity</p>
+            </article>
+
+            <article class="user-stat-card">
+                <div class="user-stat-top">
+                    <span class="user-stat-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </span>
+                    <span class="user-stat-tag">REGION</span>
+                </div>
+
+                <span class="user-stat-value user-region-value">Tamil Nadu</span>
+                <span class="user-stat-label">Primary Region</span>
+                <p>Your EV charging network region</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="user-dashboard-content">
+
+        <!-- Quick Actions -->
+        <div class="user-dashboard-panel">
+
+            <div class="dashboard-panel-heading">
+                <div>
+                    <span class="section-eyebrow">GET THINGS DONE</span>
+                    <h2>Quick actions</h2>
+                </div>
+
+                <span class="panel-heading-icon">
+                    <i class="fas fa-bolt"></i>
+                </span>
+            </div>
+
+            <div class="dashboard-action-list">
+
+                <a href="{{ url_for('user.booking') }}"
+                   class="dashboard-action-item">
+
+                    <span class="action-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </span>
+
+                    <span class="action-content">
+                        <strong>Book New Slot</strong>
+                        <small>Schedule your next charging session</small>
+                    </span>
+
+                    <i class="fas fa-arrow-right action-arrow"></i>
+                </a>
+
+                <a href="{{ url_for('user.track') }}"
+                   class="dashboard-action-item">
+
+                    <span class="action-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </span>
+
+                    <span class="action-content">
+                        <strong>Find Nearby Stations</strong>
+                        <small>Explore charging station locations</small>
+                    </span>
+
+                    <i class="fas fa-arrow-right action-arrow"></i>
+                </a>
+
+                <a href="{{ url_for('user.history') }}"
+                   class="dashboard-action-item">
+
+                    <span class="action-icon">
+                        <i class="fas fa-history"></i>
+                    </span>
+
+                    <span class="action-content">
+                        <strong>Booking History</strong>
+                        <small>Review your previous bookings</small>
+                    </span>
+
+                    <i class="fas fa-arrow-right action-arrow"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Environmental Impact -->
+        <div class="user-impact-panel">
+
+            <div class="impact-top">
+                <span class="impact-icon">
+                    <i class="fas fa-leaf"></i>
+                </span>
+
+                <span class="impact-label">A GREENER JOURNEY</span>
+            </div>
+
+            <div class="impact-content">
+                <h2>Your Impact</h2>
+
+                <p>
+                    Every cleaner journey is a step towards
+                    a better environment.
+                </p>
+
+                <div class="impact-stat">
+                    <strong>150 kg</strong>
+                    <span>Estimated CO₂ saved</span>
+                </div>
+
+                <div class="impact-bottom">
+                    <i class="fas fa-seedling"></i>
+                    <span>Keep moving towards a greener future.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
 {% endblock %}

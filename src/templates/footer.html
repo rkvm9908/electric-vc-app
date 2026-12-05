@@ -1,0 +1,167 @@
+
+<footer class="ev-footer">
+
+    <div class="container">
+
+        <div class="ev-footer-main">
+
+            <!-- BRAND -->
+            <div class="ev-footer-brand">
+                <a href="{{ url_for('home') }}" class="ev-footer-logo">
+                    <span class="ev-footer-logo-icon">
+                        <i class="fas fa-bolt"></i>
+                    </span>
+                    <span>EV<span>Charge</span></span>
+                </a>
+
+                <p>
+                    Smarter charging for a cleaner tomorrow.
+                    Find charging stations, reserve your slot,
+                    and enjoy a seamless EV charging experience.
+                </p>
+
+                <div class="ev-footer-tagline">
+                    <i class="fas fa-leaf"></i>
+                    Powering a Greener Journey
+                </div>
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="ev-footer-column">
+                <h6>Quick Links</h6>
+
+                <ul>
+                    <li>
+                        <a href="{{ url_for('home') }}">
+                            <i class="fas fa-house"></i>
+                            Home
+                        </a>
+                    </li>
+
+                    {% if current_user.is_authenticated %}
+
+                        {% if current_user.role == 'user' %}
+                            <li>
+                                <a href="{{ url_for('user.dashboard') }}">
+                                    <i class="fas fa-gauge-high"></i>
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('user.booking') }}">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    Book a Slot
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('user.history') }}">
+                                    <i class="fas fa-clock-rotate-left"></i>
+                                    Booking History
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <a href="{{ url_for('admin.dashboard') }}">
+                                    <i class="fas fa-chart-pie"></i>
+                                    Admin Dashboard
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('admin.stations') }}">
+                                    <i class="fas fa-charging-station"></i>
+                                    Manage Stations
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('admin.slots') }}">
+                                    <i class="fas fa-plug"></i>
+                                    Manage Slots
+                                </a>
+                            </li>
+                        {% endif %}
+
+                    {% else %}
+                        <li>
+                            <a href="{{ url_for('login') }}">
+                                <i class="fas fa-right-to-bracket"></i>
+                                Login
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+
+            <!-- PLATFORM -->
+            <div class="ev-footer-column">
+                <h6>Our Platform</h6>
+
+                <ul>
+                    <li>
+                        <span>
+                            <i class="fas fa-map-location-dot"></i>
+                            Charging Locations
+                        </span>
+                    </li>
+                    <li>
+                        <span>
+                            <i class="fas fa-calendar-check"></i>
+                            Easy Slot Booking
+                        </span>
+                    </li>
+                    <li>
+                        <span>
+                            <i class="fas fa-bolt"></i>
+                            EV Charging
+                        </span>
+                    </li>
+                    <li>
+                        <span>
+                            <i class="fas fa-shield-halved"></i>
+                            Secure Platform
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+
+            <!-- PROJECT INFO -->
+            <div class="ev-footer-column ev-footer-info">
+                <h6>Drive the Change</h6>
+
+                <p>
+                    Every charge is a step towards cleaner
+                    transportation and a sustainable future.
+                </p>
+
+                <div class="ev-footer-highlight">
+                    <i class="fas fa-charging-station"></i>
+                    <div>
+                        <strong>Charge Smart.</strong>
+                        <span>Travel Green.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM BAR -->
+        <div class="ev-footer-bottom">
+
+            <p>
+                &copy; EV Charge.
+                All rights reserved.
+            </p>
+
+            <div class="ev-footer-bottom-right">
+                <span>Made for a greener tomorrow</span>
+                <i class="fas fa-heart"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>

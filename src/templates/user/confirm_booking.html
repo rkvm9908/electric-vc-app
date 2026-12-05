@@ -1,37 +1,152 @@
+
 {% extends "base.html" %}
 
 {% block title %}Confirm Booking - EV Charge{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card p-4">
-            <h3 class="mb-4">Confirm Your Booking</h3>
-            <div class="mb-4">
-                <h5><strong>Branch:</strong> {{ slot.branch_name }}</h5>
-                <p class="text-secondary">{{ slot.station.name }}, {{ slot.station.location }}</p>
-                <p><strong>Vehicle Type:</strong> {{ slot.type }}</p>
-                <p><strong>Operating Hours:</strong> {{ slot.branch.open_time.strftime('%H:%M') if slot.branch else '06:00' }} - {{ slot.branch.close_time.strftime('%H:%M') if slot.branch else '22:00' }}</p>
-                <p><strong>Price per Hour:</strong> ₹{% if slot.type == '2W' %}{{ slot.branch.price_2w_per_hour if slot.branch else 0.0 }}{% else %}{{ slot.branch.price_4w_per_hour if slot.branch else 0.0 }}{% endif %}</p>
-                <p><strong>Duration:</strong> 1 hour</p>
-                <p><strong>Total Cost:</strong> ₹{% if slot.type == '2W' %}{{ slot.branch.price_2w_per_hour if slot.branch else 0.0 }}{% else %}{{ slot.branch.price_4w_per_hour if slot.branch else 0.0 }}{% endif %}</p>
+<div class="confirm-booking-page">
+
+    <div class="confirm-page-header">
+        <span class="confirm-eyebrow">SECURE YOUR CHARGING SLOT</span>
+        <h2>Confirm Your Booking</h2>
+        <p>Review your booking details and choose your preferred schedule.</p>
+    </div>
+
+    <div class="confirm-booking-layout">
+
+        <!-- Booking Summary -->
+        <section class="confirm-summary-card">
+            <div class="confirm-card-heading">
+                <div class="confirm-heading-icon">
+                    <i class="fas fa-charging-station"></i>
+                </div>
+                <div>
+                    <h5>Booking Summary</h5>
+                    <p>Review your selected charging slot</p>
+                </div>
             </div>
-            <form method="POST">
-                <div class="mb-3">
-                    <label class="form-label">Select Date</label>
-                    <input type="date" name="booking_date" class="form-control" required>
+
+            <div class="confirm-branch-info">
+                <span class="confirm-info-label">SELECTED BRANCH</span>
+                <h4>{{ slot.branch_name }}</h4>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    {{ slot.station.name }}, {{ slot.station.location }}
+                </p>
+            </div>
+
+            <div class="confirm-detail-list">
+
+                <div class="confirm-detail-row">
+                    <span><i class="fas fa-car-side"></i> Vehicle Type</span>
+                    <strong>{{ slot.type }}</strong>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label">Select Start Time</label>
-                    <input type="time" name="booking_time" class="form-control" required>
+
+                <div class="confirm-detail-row">
+                    <span><i class="fas fa-clock"></i> Operating Hours</span>
+                    <strong>
+                        {{ slot.branch.open_time.strftime('%H:%M') if slot.branch else '06:00' }}
+                        -
+                        {{ slot.branch.close_time.strftime('%H:%M') if slot.branch else '22:00' }}
+                    </strong>
                 </div>
-                <p class="text-secondary small">Note: Booking duration is 1 hour. Ensure the time is within operating hours.</p>
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
-                    <a href="{{ url_for('user.booking') }}" class="btn btn-secondary">Back</a>
+
+                <div class="confirm-detail-row">
+                    <span><i class="fas fa-hourglass-half"></i> Duration</span>
+                    <strong>1 Hour</strong>
                 </div>
+
+                <div class="confirm-detail-row">
+                    <span><i class="fas fa-bolt"></i> Price Per Hour</span>
+                    <strong>
+                        ₹{% if slot.type == '2W' %}{{ slot.branch.price_2w_per_hour if slot.branch else 0.0 }}{% else %}{{ slot.branch.price_4w_per_hour if slot.branch else 0.0 }}{% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="confirm-total-box">
+                <div>
+                    <span>Total Amount</span>
+                    <small>For 1 hour of charging</small>
+                </div>
+                <strong>
+                    ₹{% if slot.type == '2W' %}{{ slot.branch.price_2w_per_hour if slot.branch else 0.0 }}{% else %}{{ slot.branch.price_4w_per_hour if slot.branch else 0.0 }}{% endif %}
+                </strong>
+            </div>
+
+            <div class="confirm-security-note">
+                <i class="fas fa-shield-alt"></i>
+                <span>Please verify your details before confirming your booking.</span>
+            </div>
+        </section>
+
+        <!-- Booking Schedule -->
+        <section class="confirm-form-card">
+            <div class="confirm-card-heading">
+                <div class="confirm-heading-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div>
+                    <h5>Choose Your Schedule</h5>
+                    <p>Select your charging date and start time.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="confirm-booking-form">
+
+                <div class="confirm-form-group">
+                    <label for="booking_date">
+                        <i class="fas fa-calendar-alt"></i>
+                        Select Date
+                    </label>
+                    <input
+                        type="date"
+                        id="booking_date"
+                        name="booking_date"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+                <div class="confirm-form-group">
+                    <label for="booking_time">
+                        <i class="fas fa-clock"></i>
+                        Select Start Time
+                    </label>
+                    <input
+                        type="time"
+                        id="booking_time"
+                        name="booking_time"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+                <div class="confirm-time-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Booking Information</strong>
+                        <p>
+                            Your booking duration is 1 hour. Select a time
+                            within the branch operating hours.
+                        </p>
+                    </div>
+                </div>
+
+                <button type="submit" class="confirm-submit-btn">
+                    <span>Confirm Booking</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <a href="{{ url_for('user.booking') }}" class="confirm-back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Booking
+                </a>
+
             </form>
-        </div>
+        </section>
+
     </div>
 </div>
 {% endblock %}

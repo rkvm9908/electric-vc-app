@@ -1,33 +1,112 @@
+
 {% extends "base.html" %}
 
+{% block title %}Create Account | EV Charge{% endblock %}
+
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card p-4">
-            <h2 class="text-center mb-4">Create Account</h2>
-            <form method="POST">
-                <div class="mb-3">
-                    <label class="form-label">Username</label>
-                    <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Email (Mandatory)</label>
-                    <input type="email" name="email" class="form-control" placeholder="example@mail.com" required>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Vehicle Number (Mandatory)</label>
-                    <input type="text" name="vehicle_no" class="form-control" placeholder="TN 01 AB 1234" required>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="btn btn-primary w-100 py-2">Register</button>
-            </form>
-            <p class="text-center mt-3 text-secondary">
-                Already have an account? <a href="{{ url_for('user.login') }}" class="text-accent">Login here</a>
-            </p>
+
+<main class="auth-page register-page">
+
+    <section class="auth-card register-card">
+
+        <div class="auth-brand-icon">
+            <i class="fas fa-charging-station"></i>
         </div>
-    </div>
-</div>
+
+        <div class="auth-heading">
+            <span class="section-eyebrow">JOIN EV CHARGE</span>
+            <h1>Create your account.</h1>
+            <p>Get started with a smarter EV charging experience.</p>
+        </div>
+
+        <form method="POST">
+
+            <div class="auth-form-group">
+                <label for="register-username">Username</label>
+
+                <div class="auth-input-wrap">
+                    <i class="fas fa-user"></i>
+                    <input
+                        type="text"
+                        id="register-username"
+                        name="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="register-email">Email address</label>
+
+                <div class="auth-input-wrap">
+                    <i class="fas fa-envelope"></i>
+                    <input
+                        type="email"
+                        id="register-email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="register-vehicle">Vehicle number</label>
+
+                <div class="auth-input-wrap">
+                    <i class="fas fa-car"></i>
+                    <input
+                        type="text"
+                        id="register-vehicle"
+                        name="vehicle_no"
+                        placeholder="TN 01 AB 1234"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="register-password">Password</label>
+
+                <div class="auth-input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input
+                        type="password"
+                        id="register-password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit-btn">
+                Create Account
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="auth-divider">
+            <span>ALREADY REGISTERED?</span>
+        </div>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign in</a>
+        </p>
+
+        <a href="{{ url_for('home') }}" class="auth-back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to home
+        </a>
+
+    </section>
+
+</main>
+
 {% endblock %}

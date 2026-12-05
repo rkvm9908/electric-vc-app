@@ -1,81 +1,175 @@
+
 {% extends "base.html" %}
 
-{% block title %}Admin Dashboard - EV Charge{% endblock %}
+{% block title %}Admin Dashboard | EV Charge{% endblock %}
 
 {% block content %}
-<div class="row align-items-center mb-5">
-    <div class="col">
-        <h2 class="mb-0">Admin Overview</h2>
-        <p class="text-secondary">System-wide statistics and performance metrics.</p>
-    </div>
-</div>
 
-<div class="dashboard-stats">
-    <div class="stat-card">
-        <span class="value">{{ stats.total_users }}</span>
-        <span class="label">Users</span>
-    </div>
-    <div class="stat-card">
-        <span class="value">{{ stats.total_stations }}</span>
-        <span class="label">Stations</span>
-    </div>
-    <div class="stat-card">
-        <span class="value">{{ stats.pending_feedbacks }}</span>
-        <span class="label">Reviews</span>
-    </div>
-</div>
-<div class="row mt-4">
-    <div class="col-md-12">
-<div class="card">
- <h3> Booking Statistics</h3>
-<div class="dashboard-stats">
-    <div class="stat-card">
-        <span class="value">{{ stats.total_bookings }}</span>
-        <span class="label">Total Bookings</span>
-    </div>
-     <div class="stat-card">
-        <span class="value">{{ stats.confirmed_bookings }}</span>
-        <span class="label">Confirmed Bookings</span>
-    </div>
-    <div class="stat-card">
-        <span class="value">{{ stats.completed_bookings }}</span>
-        <span class="label">Completed Bookings</span>
-    </div>
-</div>
-</div>
-    </div>
-</div>
-<div class="row mt-4">
-    <div class="col-md-12">
-        <div class="card">
-            <h3>Quick Management</h3>
-            <div class="row g-3 mt-2">
-                <div class="col-md-3">
-                    <a href="{{ url_for('admin.stations') }}" class="btn btn-outline-primary w-100 py-3">
-                        <i class="fas fa-charging-station d-block mb-2 fa-2x"></i>
-                        Stations
-                    </a>
-                </div>
-                <div class="col-md-3">
-                    <a href="{{ url_for('admin.slots') }}" class="btn btn-outline-primary w-100 py-3">
-                        <i class="fas fa-clock d-block mb-2 fa-2x"></i>
-                        Monitor Slots
-                    </a>
-                </div>
-                <div class="col-md-3">
-                    <a href="{{ url_for('admin.feedback') }}" class="btn btn-outline-primary w-100 py-3">
-                        <i class="fas fa-comment-alt d-block mb-2 fa-2x"></i>
-                        Feedback
-                    </a>
-                </div>
-                <div class="col-md-3">
-                    <a href="{{ url_for('admin.profile') }}" class="btn btn-outline-primary w-100 py-3">
-                        <i class="fas fa-user-cog d-block mb-2 fa-2x"></i>
-                         Profile Settings
-                    </a>
-                </div>
+<main class="admin-dashboard">
+
+    <!-- Header -->
+    <section class="admin-dashboard-header">
+        <div>
+            <span class="dashboard-eyebrow">SYSTEM CONTROL CENTER</span>
+            <h1>Admin Overview</h1>
+            <p>Monitor your EV charging network and manage operations.</p>
+        </div>
+
+        <div class="admin-header-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+    </section>
+
+    <!-- System Statistics -->
+    <section class="admin-section">
+        <div class="admin-section-heading">
+            <div>
+                <span class="dashboard-eyebrow">AT A GLANCE</span>
+                <h2>System Statistics</h2>
             </div>
         </div>
-    </div>
-</div>
+
+        <div class="admin-stats-grid">
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon">
+                        <i class="fas fa-users"></i>
+                    </span>
+                    <span class="admin-stat-label">USERS</span>
+                </div>
+                <strong>{{ stats.total_users }}</strong>
+                <p>Registered users</p>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon stations-icon">
+                        <i class="fas fa-charging-station"></i>
+                    </span>
+                    <span class="admin-stat-label">NETWORK</span>
+                </div>
+                <strong>{{ stats.total_stations }}</strong>
+                <p>Charging stations</p>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon feedback-icon">
+                        <i class="fas fa-comments"></i>
+                    </span>
+                    <span class="admin-stat-label">FEEDBACK</span>
+                </div>
+                <strong>{{ stats.pending_feedbacks }}</strong>
+                <p>Pending reviews</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Booking Statistics -->
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="dashboard-eyebrow">BOOKING ACTIVITY</span>
+                <h2>Booking Statistics</h2>
+            </div>
+        </div>
+
+        <div class="admin-booking-grid">
+
+            <article class="admin-booking-card">
+                <div class="booking-stat-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div>
+                    <strong>{{ stats.total_bookings }}</strong>
+                    <span>Total Bookings</span>
+                </div>
+            </article>
+
+            <article class="admin-booking-card">
+                <div class="booking-stat-icon confirmed-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <strong>{{ stats.confirmed_bookings }}</strong>
+                    <span>Confirmed Bookings</span>
+                </div>
+            </article>
+
+            <article class="admin-booking-card">
+                <div class="booking-stat-icon completed-icon">
+                    <i class="fas fa-flag-checkered"></i>
+                </div>
+                <div>
+                    <strong>{{ stats.completed_bookings }}</strong>
+                    <span>Completed Bookings</span>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Quick Management -->
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="dashboard-eyebrow">MANAGE YOUR PLATFORM</span>
+                <h2>Quick Management</h2>
+            </div>
+            <p>Access important administration tools.</p>
+        </div>
+
+        <div class="admin-management-grid">
+
+            <a href="{{ url_for('admin.stations') }}"
+               class="admin-management-card">
+                <span class="management-icon">
+                    <i class="fas fa-charging-station"></i>
+                </span>
+                <strong>Stations</strong>
+                <small>Manage charging locations</small>
+                <i class="fas fa-arrow-right management-arrow"></i>
+            </a>
+
+            <a href="{{ url_for('admin.slots') }}"
+               class="admin-management-card">
+                <span class="management-icon">
+                    <i class="fas fa-clock"></i>
+                </span>
+                <strong>Monitor Slots</strong>
+                <small>Review charging slot activity</small>
+                <i class="fas fa-arrow-right management-arrow"></i>
+            </a>
+
+            <a href="{{ url_for('admin.feedback') }}"
+               class="admin-management-card">
+                <span class="management-icon">
+                    <i class="fas fa-comment-alt"></i>
+                </span>
+                <strong>Feedback</strong>
+                <small>Review customer feedback</small>
+                <i class="fas fa-arrow-right management-arrow"></i>
+            </a>
+
+            <a href="{{ url_for('admin.profile') }}"
+               class="admin-management-card">
+                <span class="management-icon">
+                    <i class="fas fa-user-cog"></i>
+                </span>
+                <strong>Profile Settings</strong>
+                <small>Manage your admin profile</small>
+                <i class="fas fa-arrow-right management-arrow"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
 {% endblock %}

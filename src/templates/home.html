@@ -1,30 +1,183 @@
+
 {% extends "base.html" %}
 
 {% block content %}
-<div class="text-center py-5">
-    <h1 class="display-3 fw-bold mb-4" style="color: var(--accent-color);">Revolutionize Your EV Experience</h1>
-    <p class="lead mb-5 text-secondary">Book your charging slot effortlessly across Tamil Nadu's premium network.</p>
-    <div class="d-flex justify-content-center gap-3">
-        <a href="{{ url_for('user.register') }}" class="btn btn-primary btn-lg px-5">Get Started</a>
-        <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-5">Login</a>
-    </div>
-</div>
 
-<div class="dashboard-grid mt-5">
-    <div class="card text-center p-4">
-        <i class="fas fa-map-marker-alt fa-3x mb-3" style="color: var(--accent-color);"></i>
-        <h3>Track Stations</h3>
-        <p class="text-secondary">Find stations surrounding you in real-time across Tamil Nadu.</p>
-    </div>
-    <div class="card text-center p-4">
-        <i class="fas fa-calendar-check fa-3x mb-3" style="color: var(--success-color);"></i>
-        <h3>Quick Booking</h3>
-        <p class="text-secondary">Reserve 2W and 4W slots with zero waiting time.</p>
-    </div>
-    <div class="card text-center p-4">
-        <i class="fas fa-shield-alt fa-3x mb-3" style="color: var(--accent-color);"></i>
-        <h3>Secure Network</h3>
-        <p class="text-secondary">Verified stations with top-notch safety and support.</p>
-    </div>
-</div>
+<main class="home-page">
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+        <div class="home-hero-content">
+
+            <span class="home-eyebrow">
+                <span class="eyebrow-dot"></span>
+                SMARTER EV CHARGING
+            </span>
+
+            <h1>
+                Charge smarter.
+                <span>Drive further.</span>
+            </h1>
+
+            <p class="home-hero-description">
+                Find charging stations, book your charging slots,
+                and enjoy a simpler EV charging experience across
+                Tamil Nadu.
+            </p>
+
+            <div class="home-hero-actions">
+                {% if current_user.is_authenticated %}
+                    {% if current_user.role == 'admin' %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+                            <i class="fas fa-gauge-high me-2"></i>Go to Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary">
+                            <i class="fas fa-gauge-high me-2"></i>Go to Dashboard
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{{ url_for('user.register') }}" class="btn btn-primary">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline">
+                        <i class="fas fa-right-to-bracket me-2"></i>Login
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="home-hero-note">
+                <i class="fas fa-bolt"></i>
+                A simpler way to power your journey.
+            </div>
+
+        </div>
+
+        <!-- Decorative Charging Visual -->
+        <div class="home-hero-visual">
+            <div class="charging-visual-card">
+
+                <div class="visual-top">
+                    <span class="visual-status">
+                        <span class="status-dot"></span>
+                        EV CHARGING
+                    </span>
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+
+                <div class="charging-icon-wrap">
+                    <i class="fas fa-charging-station"></i>
+                </div>
+
+                <div class="visual-main-text">
+                    <span>Power your next journey</span>
+                    <h3>Ready when you are.</h3>
+                </div>
+
+                <div class="visual-bottom">
+                    <div>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Find a station</span>
+                    </div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+            <div class="visual-decoration visual-decoration-one"></div>
+            <div class="visual-decoration visual-decoration-two"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="home-features">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">MADE FOR EV DRIVERS</span>
+                <h2>Everything you need to keep moving.</h2>
+            </div>
+
+            <p>
+                Your charging journey, made easier with a few simple steps.
+            </p>
+        </div>
+
+        <div class="home-feature-grid">
+
+            <article class="home-feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+
+                <span class="feature-number">01</span>
+
+                <h3>Find Charging Stations</h3>
+
+                <p>
+                    Discover available charging stations and
+                    choose a convenient location for your journey.
+                </p>
+            </article>
+
+            <article class="home-feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+
+                <span class="feature-number">02</span>
+
+                <h3>Quick Slot Booking</h3>
+
+                <p>
+                    Plan your charging session by booking a slot
+                    that works with your schedule.
+                </p>
+            </article>
+
+            <article class="home-feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+
+                <span class="feature-number">03</span>
+
+                <h3>Simple & Secure</h3>
+
+                <p>
+                    Manage your charging activity through
+                    a convenient and user-friendly platform.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="home-cta">
+        <div>
+            <span class="section-eyebrow">YOUR NEXT JOURNEY STARTS HERE</span>
+            <h2>Ready to make the switch?</h2>
+            <p>Get started and make your EV charging experience simpler.</p>
+        </div>
+
+        {% if current_user.is_authenticated %}
+            {% if current_user.role == 'admin' %}
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+                    Go to Admin Dashboard
+                </a>
+            {% else %}
+                <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary">
+                    Go to My Dashboard
+                </a>
+            {% endif %}
+        {% else %}
+            <a href="{{ url_for('user.register') }}" class="btn btn-primary">
+                Create Account
+            </a>
+        {% endif %}
+    </section>
+
+</main>
+
 {% endblock %}

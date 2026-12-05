@@ -1,100 +1,191 @@
+
 {% extends "base.html" %}
 
 {% block title %}Booking History - EV Charge{% endblock %}
 
 {% block content %}
-<div class="row justify-content-between align-items-center mb-4">
-    <div class="col">
-        <h2>Booking History</h2>
-        <p class="text-secondary">Track past completed charging sessions with live filtering and analysis.</p>
+<div class="admin-history-page">
+
+    <div class="admin-history-header">
+        <div>
+            <span class="admin-history-eyebrow">BOOKING MANAGEMENT</span>
+            <h2>Booking History</h2>
+            <p>Review completed charging sessions and explore booking records.</p>
+        </div>
+
+        <a href="{{ url_for('admin.history_analysis') }}" class="admin-history-analysis-btn">
+            <i class="fas fa-chart-pie"></i>
+            View Analysis
+        </a>
     </div>
-    <div class="col-auto">
-        <div class="btn-group" role="group">
-            <button type="button" class="btn btn-sm btn-primary active">Filter</button>
-            <a href="{{ url_for('admin.history_analysis') }}" class="btn btn-sm btn-outline-secondary">Analysis</a>
+
+    <!-- Summary -->
+    <div class="admin-history-summary">
+        <div class="admin-history-summary-icon">
+            <i class="fas fa-check-double"></i>
+        </div>
+        <div>
+            <span>Total Completed Bookings</span>
+            <strong id="result-count">{{ bookings|length }}</strong>
+            <small>Based on selected filters</small>
         </div>
     </div>
-</div>
 
-<div class="card mb-4">
-     <div class="card-body">
-                <p class="text-muted mb-1">Total completed bookings</p>
-                <h3 id="result-count" class="mb-0">{{ bookings|length }}</h3>
+    <!-- Filters -->
+    <section class="admin-history-filter-card">
+        <div class="admin-history-section-heading">
+            <div class="admin-history-heading-icon">
+                <i class="fas fa-filter"></i>
             </div>
-    <div class="card-body">
-        <form id="filter-form" class="row g-3 align-items-end">
+            <div>
+                <h5>Filter Records</h5>
+                <p>Search completed bookings using the available filters.</p>
+            </div>
+        </div>
+
+        <form id="filter-form" class="admin-history-filter-form">
             <input type="hidden" name="status" value="Completed">
-            <div class="col-md-3">
-                <label for="userFilter" class="form-label">User</label>
-                <input type="text" id="userFilter" name="user" class="form-control form-control-sm" placeholder="Search user" value="{{ user_filter or '' }}">
+
+            <div class="admin-history-field">
+                <label for="userFilter">User</label>
+                <input type="text" id="userFilter" name="user"
+                       class="form-control"
+                       placeholder="Search username"
+                       value="{{ user_filter or '' }}">
             </div>
-            <div class="col-md-3">
-                <label for="stationFilter" class="form-label">Station</label>
-                <input type="text" id="stationFilter" name="station" class="form-control form-control-sm" placeholder="Search station" value="{{ station_filter or '' }}">
+
+            <div class="admin-history-field">
+                <label for="stationFilter">Station</label>
+                <input type="text" id="stationFilter" name="station"
+                       class="form-control"
+                       placeholder="Search station"
+                       value="{{ station_filter or '' }}">
             </div>
-            <div class="col-md-2">
-                <label for="dateFromFilter" class="form-label">From</label>
-                <input type="date" id="dateFromFilter" name="date_from" class="form-control form-control-sm" value="{{ date_from or '' }}">
+
+            <div class="admin-history-field">
+                <label for="dateFromFilter">From Date</label>
+                <input type="date" id="dateFromFilter" name="date_from"
+                       class="form-control" value="{{ date_from or '' }}">
             </div>
-            <div class="col-md-2">
-                <label for="dateToFilter" class="form-label">To</label>
-                <input type="date" id="dateToFilter" name="date_to" class="form-control form-control-sm" value="{{ date_to or '' }}">
+
+            <div class="admin-history-field">
+                <label for="dateToFilter">To Date</label>
+                <input type="date" id="dateToFilter" name="date_to"
+                       class="form-control" value="{{ date_to or '' }}">
             </div>
-            <div class="col-md-2 d-grid">
-                <button type="submit" class="btn btn-sm btn-primary">Apply</button>
+
+            <div class="admin-history-filter-action">
+                <button type="submit" class="admin-history-apply-btn">
+                    <i class="fas fa-search"></i>
+                    Apply Filters
+                </button>
             </div>
         </form>
-    </div>
-</div>
+    </section>
 
-<div class="card">
-    <div class="table-responsive">
-        <table class="table" id="history-table">
-            <thead>
-                <tr>
-                    <th><i class="fas fa-charging-station me-2"></i>Branch</th>
-                    <th><i class="fas fa-user me-2"></i>User</th>
-                    <th><i class="fas fa-car me-2"></i>Vehicle Type</th>
-                    <th><i class="fas fa-car me-2"></i>Vehicle Number</th>
-                    <th><i class="fas fa-calendar-alt me-2"></i>Scheduled Time</th>
-                    <th><i class="fas fa-rupee-sign me-2"></i>Cost</th>
-                    <th><i class="fas fa-info-circle me-2"></i>Status</th>
-                </tr>
-            </thead>
-            <tbody id="history-body">
-                {% for booking in bookings %}
-                <tr>
-                    <td class="fw-bold">{{ booking.slot.branch_name }}</td>
-                    <td class="fw-bold">{{ booking.user.username }}</td>
-                    <td><span class="badge bg-primary px-3">{{ booking.vehicle_type }}</span></td>
-                    <td class="fw-bold">{{ booking.user.vehicle_no }}</td>
-                    <td class="text-secondary">
-                        {% if booking.scheduled_start %}
-                            {{ booking.scheduled_start.strftime('%b %d, %Y %H:%M') }} - {{ booking.scheduled_end.strftime('%H:%M') }}
-                        {% else %}
-                            {{ booking.booking_time.strftime('%b %d, %Y') }}
-                        {% endif %}
-                    </td>
-                    <td class="fw-bold text-success">₹{{ booking.total_cost or 0 }}</td>
-                    <td>
-                        {% if booking.status == 'Completed' %}
-                            <span class="badge bg-secondary py-2 px-3"><i class="fas fa-check-circle me-1"></i>Completed</span>
-                        {% else %}
-                            <span class="badge bg-danger py-2 px-3">{{ booking.status }}</span>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% else %}
-                <tr id="no-results-row">
-                    <td colspan="7" class="text-center py-5">
-                        <i class="fas fa-history fa-3x mb-3 text-secondary opacity-50"></i>
-                        <p class="text-secondary">No bookings found yet.</p>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+    <!-- Booking Table -->
+    <section class="admin-history-table-card">
+        <div class="admin-history-table-heading">
+            <div>
+                <h5>Completed Sessions</h5>
+                <p>Detailed information about completed bookings.</p>
+            </div>
+            <span class="admin-history-table-tag">
+                <i class="fas fa-database"></i>
+                Records
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table admin-history-table" id="history-table">
+                <thead>
+                    <tr>
+                        <th>Branch</th>
+                        <th>User</th>
+                        <th>Vehicle Type</th>
+                        <th>Vehicle Number</th>
+                        <th>Scheduled Time</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="history-body">
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>
+                            <div class="admin-history-branch">
+                                <i class="fas fa-charging-station"></i>
+                                {{ booking.slot.branch_name }}
+                            </div>
+                        </td>
+                        <td>
+                            <span class="admin-history-user">
+                                <i class="fas fa-user-circle"></i>
+                                {{ booking.user.username }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="admin-history-vehicle">
+                                {% if booking.vehicle_type == '2W' %}
+                                    <i class="fas fa-motorcycle"></i>
+                                {% else %}
+                                    <i class="fas fa-car"></i>
+                                {% endif %}
+                                {{ booking.vehicle_type }}
+                            </span>
+                        </td>
+                        <td class="admin-history-vehicle-number">
+                            {{ booking.user.vehicle_no }}
+                        </td>
+                        <td>
+                            <div class="admin-history-date">
+                                {% if booking.scheduled_start %}
+                                    <span>{{ booking.scheduled_start.strftime('%b %d, %Y') }}</span>
+                                    <small>
+                                        {{ booking.scheduled_start.strftime('%H:%M') }}
+                                        - {{ booking.scheduled_end.strftime('%H:%M') }}
+                                    </small>
+                                {% else %}
+                                    <span>{{ booking.booking_time.strftime('%b %d, %Y') }}</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>
+                            <strong class="admin-history-cost">₹{{ booking.total_cost or 0 }}</strong>
+                        </td>
+                        <td>
+                            {% if booking.status == 'Completed' %}
+                                <span class="admin-history-status completed">
+                                    <i class="fas fa-check-circle"></i> Completed
+                                </span>
+                            {% else %}
+                                <span class="admin-history-status other">
+                                    {{ booking.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr id="no-results-row">
+                        <td colspan="7">
+                            <div class="admin-history-empty">
+                                <i class="fas fa-folder-open"></i>
+                                <h6>No completed bookings found</h6>
+                                <p>Completed booking records will appear here.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="admin-history-table-footer">
+            <i class="fas fa-shield-alt"></i>
+            Completed booking records are maintained securely.
+        </div>
+    </section>
 </div>
 
 <script>
@@ -105,22 +196,33 @@ function debounce(fn, delay = 250) {
         timeout = setTimeout(() => fn(...args), delay);
     };
 }
-/* escape user-controlled text before putting it into innerHTML (prevents XSS) */
+
 function esc(value) {
-    return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    }[c]));
 }
+
 function renderBookings(data) {
     const tbody = document.getElementById('history-body');
     const resultCount = document.getElementById('result-count');
+
     tbody.innerHTML = '';
     resultCount.textContent = data.total_count;
 
     if (!data.bookings.length) {
         tbody.innerHTML = `
             <tr id="no-results-row">
-                <td colspan="7" class="text-center py-5">
-                    <i class="fas fa-history fa-3x mb-3 text-secondary opacity-50"></i>
-                    <p class="text-secondary">No bookings match this filter.</p>
+                <td colspan="7">
+                    <div class="admin-history-empty">
+                        <i class="fas fa-search"></i>
+                        <h6>No matching bookings</h6>
+                        <p>Try adjusting your filters.</p>
+                    </div>
                 </td>
             </tr>
         `;
@@ -128,15 +230,48 @@ function renderBookings(data) {
     }
 
     for (const booking of data.bookings) {
+        const vehicleIcon = booking.vehicle_type === '2W'
+            ? 'fa-motorcycle'
+            : 'fa-car';
+
         tbody.insertAdjacentHTML('beforeend', `
             <tr>
-                <td class="fw-bold">${esc(booking.station)}</td>
-                <td class="fw-bold">${esc(booking.user)}</td>
-                <td><span class="badge bg-primary px-3">${esc(booking.vehicle_type)}</span></td>
-                <td class="fw-bold">${esc(booking.vehicle_no)}</td>
-                <td class="text-secondary">${esc(booking.scheduled_start)}${booking.scheduled_end ? ' - ' + esc(booking.scheduled_end) : ''}</td>
-                <td class="fw-bold text-success">₹${esc(booking.total_cost)}</td>
-                <td><span class="badge bg-secondary py-2 px-3"><i class="fas fa-check-circle me-1"></i>${esc(booking.status)}</span></td>
+                <td>
+                    <div class="admin-history-branch">
+                        <i class="fas fa-charging-station"></i>
+                        ${esc(booking.station)}
+                    </div>
+                </td>
+                <td>
+                    <span class="admin-history-user">
+                        <i class="fas fa-user-circle"></i>
+                        ${esc(booking.user)}
+                    </span>
+                </td>
+                <td>
+                    <span class="admin-history-vehicle">
+                        <i class="fas ${vehicleIcon}"></i>
+                        ${esc(booking.vehicle_type)}
+                    </span>
+                </td>
+                <td class="admin-history-vehicle-number">
+                    ${esc(booking.vehicle_no)}
+                </td>
+                <td>
+                    <div class="admin-history-date">
+                        <span>${esc(booking.scheduled_start)}</span>
+                        ${booking.scheduled_end
+                            ? '<small>' + esc(booking.scheduled_end) + '</small>'
+                            : ''}
+                    </div>
+                </td>
+                <td><strong class="admin-history-cost">₹${esc(booking.total_cost)}</strong></td>
+                <td>
+                    <span class="admin-history-status completed">
+                        <i class="fas fa-check-circle"></i>
+                        ${esc(booking.status)}
+                    </span>
+                </td>
             </tr>
         `);
     }
@@ -145,22 +280,25 @@ function renderBookings(data) {
 async function fetchHistory() {
     const form = document.getElementById('filter-form');
     const params = new URLSearchParams(new FormData(form));
+
     const response = await fetch('{{ url_for('admin.history_data') }}?' + params.toString(), {
         headers: { 'Accept': 'application/json' }
     });
-    if (!response.ok) {
-        return;
-    }
+
+    if (!response.ok) return;
+
     const data = await response.json();
     renderBookings(data);
 }
 
 const filterForm = document.getElementById('filter-form');
+
 if (filterForm) {
     filterForm.addEventListener('submit', event => {
         event.preventDefault();
         fetchHistory();
     });
+
     filterForm.addEventListener('input', debounce(fetchHistory, 350));
 }
 </script>

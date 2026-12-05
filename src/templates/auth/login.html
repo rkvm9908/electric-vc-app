@@ -5,93 +5,77 @@
 
 {% block content %}
 
-<div class="row justify-content-center align-items-center py-5">
+<main class="auth-page">
 
-    <div class="col-md-5 col-lg-4">
+    <section class="auth-card">
 
-        <div class="card p-4 shadow-lg">
+        <div class="auth-brand-icon">
+            <i class="fas fa-bolt"></i>
+        </div>
 
-            <div class="text-center mb-4">
+        <div class="auth-heading">
+            <span class="section-eyebrow">WELCOME TO EV CHARGE</span>
+            <h1>Welcome back.</h1>
+            <p>Sign in to continue your charging journey.</p>
+        </div>
 
-                <i class="fas fa-bolt fa-3x mb-3"
-                   style="color: var(--accent-color);">
-                </i>
+        <form method="POST" action="{{ url_for('login') }}">
 
-                <h2 class="fw-bold">Welcome Back</h2>
+            <div class="auth-form-group">
+                <label for="login-email">Email address</label>
 
-                <p class="text-secondary">
-                    Sign in to your EV Charge account
-                </p>
-
-            </div>
-
-            <form method="POST"
-                  action="{{ url_for('login') }}">
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Email Address
-                    </label>
-
+                <div class="auth-input-wrap">
+                    <i class="fas fa-envelope"></i>
                     <input
                         type="email"
+                        id="login-email"
                         name="email"
-                        class="form-control"
-                        placeholder="example@mail.com"
+                        placeholder="you@example.com"
                         autocomplete="username"
                         required
                     >
-
                 </div>
+            </div>
 
-                <div class="mb-3">
+            <div class="auth-form-group">
+                <label for="login-password">Password</label>
 
-                    <label class="form-label">
-                        Password
-                    </label>
-
+                <div class="auth-input-wrap">
+                    <i class="fas fa-lock"></i>
                     <input
                         type="password"
+                        id="login-password"
                         name="password"
-                        class="form-control"
                         placeholder="Enter your password"
                         autocomplete="current-password"
                         required
                     >
-
                 </div>
-
-                <button
-                    type="submit"
-                    class="btn btn-primary w-100 py-2">
-
-                    <i class="fas fa-sign-in-alt me-2"></i>
-                    Login
-
-                </button>
-
-            </form>
-
-            <div class="text-center mt-4">
-
-                <p class="text-secondary mb-0">
-                    Don't have an account?
-
-                    <a href="{{ url_for('user.register') }}"
-                       class="text-accent">
-
-                        Register here
-
-                    </a>
-                </p>
-
             </div>
 
+            <button type="submit" class="auth-submit-btn">
+                Sign In
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="auth-divider">
+            <span>NEW TO EV CHARGE?</span>
         </div>
 
-    </div>
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="{{ url_for('user.register') }}">Create account</a>
+        </p>
 
-</div>
+        <a href="{{ url_for('home') }}" class="auth-back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to home
+        </a>
+
+    </section>
+
+</main>
 
 {% endblock %}

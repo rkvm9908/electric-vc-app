@@ -1,28 +1,263 @@
+
 {% extends "base.html" %}
 
 {% block title %}Admin Profile - EV Charge{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card p-4">
-            <h2 class="text-center mb-4">Admin Profile</h2>
-            <div class="text-center mb-4">
-                <i class="fas fa-user-shield fa-5x text-accent"></i>
-                <h3 class="mt-3">{{ current_user.username }}</h3>
-                <p class="text-secondary">System Administrator</p>
+<div class="admin-profile-page">
+
+    <!-- Page Header -->
+    <div class="admin-profile-header">
+        <div>
+            <span class="profile-eyebrow">ACCOUNT SETTINGS</span>
+            <h2>Admin Profile</h2>
+            <p>Manage your administrator identity and account overview.</p>
+        </div>
+
+        <button class="profile-print-btn" onclick="window.print()">
+            <i class="fas fa-print"></i>
+            Print Profile
+        </button>
+    </div>
+
+    <!-- Main Profile Layout -->
+    <div class="admin-profile-layout">
+
+        <!-- Profile Identity -->
+        <section class="profile-identity-card">
+            <div class="profile-cover">
+                <span class="profile-cover-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </span>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input type="text" class="form-control" value="{{ current_user.email }}" readonly>
+
+            <div class="profile-identity-content">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <span class="profile-status">
+                    <span></span> Signed In
+                </span>
+
+                <h3>{{ current_user.username }}</h3>
+                <p class="profile-role-text">System Administrator</p>
+
+                <div class="profile-authority-badge">
+                    <i class="fas fa-crown"></i>
+                    Full Authority
+                </div>
+
+                <div class="profile-identity-divider"></div>
+
+                <div class="profile-identity-info">
+                    <div>
+                        <i class="fas fa-envelope"></i>
+                        <span>{{ current_user.email }}</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-user-lock"></i>
+                        <span>Administrator Account</span>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="profile-copy-btn"
+                    id="copyAdminEmail"
+                    data-email="{{ current_user.email }}">
+                    <i class="far fa-copy"></i>
+                    Copy Email Address
+                </button>
+
+                <p class="profile-copy-message" id="copyMessage"></p>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Role</label>
-                <input type="text" class="form-control" value="Full Authority" readonly>
-            </div>
-            <hr class="border-secondary mt-4 mb-4">
-            <a href="{{ url_for('admin.logout') }}" class="btn btn-outline-danger w-100">Secure Logout</a>
+        </section>
+
+        <!-- Account Information -->
+        <div class="profile-details-column">
+
+            <section class="profile-info-card">
+                <div class="profile-section-heading">
+                    <div class="profile-heading-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div>
+                        <h4>Account Information</h4>
+                        <p>Your administrator account details</p>
+                    </div>
+                </div>
+
+                <div class="profile-detail-row">
+                    <div>
+                        <span>Username</span>
+                        <strong>{{ current_user.username }}</strong>
+                    </div>
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="profile-detail-row">
+                    <div>
+                        <span>Email Address</span>
+                        <strong>{{ current_user.email }}</strong>
+                    </div>
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="profile-detail-row">
+                    <div>
+                        <span>Account Role</span>
+                        <strong>System Administrator</strong>
+                    </div>
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div class="profile-detail-row">
+                    <div>
+                        <span>Access Level</span>
+                        <strong class="profile-access-value">Full Authority</strong>
+                    </div>
+                    <i class="fas fa-key"></i>
+                </div>
+            </section>
+
+            <!-- Security Overview -->
+            <section class="profile-security-card">
+                <div class="profile-section-heading">
+                    <div class="profile-heading-icon security-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Security Overview</h4>
+                        <p>Keep your administrator account protected</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <div class="security-item-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div>
+                        <strong>Protected Admin Access</strong>
+                        <p>Access this account only from trusted devices.</p>
+                    </div>
+                    <i class="fas fa-check-circle security-check"></i>
+                </div>
+
+                <div class="security-item">
+                    <div class="security-item-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div>
+                        <strong>Keep Credentials Private</strong>
+                        <p>Never share your password or login details.</p>
+                    </div>
+                    <i class="fas fa-info-circle security-info"></i>
+                </div>
+
+                <div class="security-item">
+                    <div class="security-item-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div>
+                        <strong>Secure Session Management</strong>
+                        <p>Always log out after using the admin panel.</p>
+                    </div>
+                    <i class="fas fa-check-circle security-check"></i>
+                </div>
+            </section>
         </div>
     </div>
+
+    <!-- Admin Quick Access -->
+    <section class="profile-quick-access">
+        <div class="profile-section-heading">
+            <div class="profile-heading-icon">
+                <i class="fas fa-th-large"></i>
+            </div>
+            <div>
+                <h4>Administration Shortcuts</h4>
+                <p>Quickly access your management modules</p>
+            </div>
+        </div>
+
+        <div class="profile-shortcut-grid">
+
+            <a href="{{ url_for('admin.stations') }}" class="profile-shortcut">
+                <span class="shortcut-icon">
+                    <i class="fas fa-charging-station"></i>
+                </span>
+                <span>
+                    <strong>Stations</strong>
+                    <small>Manage charging stations</small>
+                </span>
+                <i class="fas fa-arrow-right shortcut-arrow"></i>
+            </a>
+
+            <a href="{{ url_for('admin.slots') }}" class="profile-shortcut">
+                <span class="shortcut-icon">
+                    <i class="fas fa-parking"></i>
+                </span>
+                <span>
+                    <strong>Slot Monitoring</strong>
+                    <small>Monitor charging availability</small>
+                </span>
+                <i class="fas fa-arrow-right shortcut-arrow"></i>
+            </a>
+
+            <a href="{{ url_for('admin.feedback') }}" class="profile-shortcut">
+                <span class="shortcut-icon">
+                    <i class="fas fa-comments"></i>
+                </span>
+                <span>
+                    <strong>Feedback</strong>
+                    <small>Review customer feedback</small>
+                </span>
+                <i class="fas fa-arrow-right shortcut-arrow"></i>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Logout Section -->
+    <section class="profile-logout-card">
+        <div class="profile-logout-info">
+            <div class="logout-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div>
+                <h4>End Administrator Session</h4>
+                <p>Make sure your work is complete before signing out.</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('admin.logout') }}" class="profile-logout-btn">
+            <i class="fas fa-power-off"></i>
+            Secure Logout
+        </a>
+    </section>
+
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const copyButton = document.getElementById("copyAdminEmail");
+    const message = document.getElementById("copyMessage");
+
+    if (!copyButton || !message) return;
+
+    copyButton.addEventListener("click", async function () {
+        const email = this.dataset.email;
+
+        try {
+            await navigator.clipboard.writeText(email);
+            message.textContent = "Email address copied successfully!";
+            message.classList.add("copy-success");
+        } catch (error) {
+            message.textContent = "Unable to copy. Please copy the email manually.";
+            message.classList.remove("copy-success");
+        }
+    });
+});
+</script>
 {% endblock %}

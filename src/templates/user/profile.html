@@ -1,60 +1,293 @@
+
 {% extends "base.html" %}
 
-{% block title %}Profile - EV Charge{% endblock %}
+{% block title %}My Profile - EV Charge{% endblock %}
 
 {% block content %}
-<div class="profile-header">
-    <div class="profile-pic-container">
-        <img src="{{ current_user.profile_pic }}"
-            class="profile-pic" alt="Profile" style="object-fit: cover;">
+<div class="driver-profile-page">
+
+    <div class="driver-profile-heading">
+        <div>
+            <span class="driver-eyebrow">YOUR ACCOUNT</span>
+            <h2>My Profile</h2>
+            <p>Manage your driver information and vehicle details.</p>
+        </div>
+
+        <button class="driver-edit-btn" data-bs-toggle="modal"
+            data-bs-target="#editProfileModal">
+            <i class="fas fa-pen"></i> Edit Profile
+        </button>
     </div>
-    <div class="profile-info">
-        <div class="d-flex align-items-center gap-3 mb-3">
-            <h2 class="mb-0">{{ current_user.username }}</h2>
-            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
-                data-bs-target="#editProfileModal">Edit Profile</button>
-            <i class="fas fa-cog text-secondary" style="cursor: pointer;"></i>
+
+    <!-- Profile Hero -->
+    <section class="driver-profile-hero">
+        <div class="driver-profile-cover">
+            <span><i class="fas fa-bolt"></i> EV CHARGE MEMBER</span>
         </div>
-        <div class="profile-stats">
-            <div class="stat-item"><span class="stat-value">{{ current_user.bookings|length }}</span> <span
-                    class="stat-label">bookings</span></div>
-            <div class="stat-item"><span class="stat-value">3</span> <span class="stat-label">saved areas</span></div>
-            <div class="stat-item"><span class="stat-value">120</span> <span class="stat-label">kWh used</span></div>
-        </div>
-        <div class="profile-bio">
-            <p class="mb-1">{{ current_user.bio or '⚡ Electric Vehicle Enthusiast | TN Region' }}</p>
-            <p class="text-secondary small"><i class="fas fa-car me-1"></i>{{ current_user.vehicle_no }}</p>
-        </div>
-    </div>
-</div>
-<!-- Edit Profile Modal -->
-<div class="modal fade" id="editProfileModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content bg-dark border-secondary">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title">Edit Profile</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+        <div class="driver-profile-main">
+            <div class="driver-avatar-wrap">
+                <img
+                    src="{{ current_user.profile_pic or '' }}"
+                    class="driver-avatar"
+                    id="driverProfileImage"
+                    alt="Profile picture">
+                <div class="driver-avatar-fallback" id="driverAvatarFallback">
+                    <i class="fas fa-user"></i>
+                </div>
             </div>
+
+            <div class="driver-main-info">
+                <div class="driver-name-row">
+                    <div>
+                        <h2>{{ current_user.username }}</h2>
+                        <span class="driver-member-label">
+                            <i class="fas fa-check-circle"></i>
+                            EV Charge Driver
+                        </span>
+                    </div>
+                    <button class="driver-mobile-edit" data-bs-toggle="modal"
+                        data-bs-target="#editProfileModal">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                </div>
+
+                <p class="driver-bio">
+                    {{ current_user.bio or 'Welcome to EV Charge! Add a short bio to tell us about yourself.' }}
+                </p>
+
+                <div class="driver-vehicle-line">
+                    <i class="fas fa-car-side"></i>
+                    <span>{{ current_user.vehicle_no or 'Vehicle number not added' }}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Overview -->
+    <div class="driver-profile-grid">
+
+        <section class="driver-overview-card">
+            <div class="driver-card-heading">
+                <div class="driver-card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                    <h4>Account Overview</h4>
+                    <p>Your EV Charge activity</p>
+                </div>
+            </div>
+
+            <div class="driver-booking-stat">
+                <div>
+                    <span class="driver-stat-label">Total Bookings</span>
+                    <h2>{{ current_user.bookings|length }}</h2>
+                    <p>Bookings made through EV Charge</p>
+                </div>
+                <div class="driver-stat-illustration">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+            </div>
+
+            <div class="driver-overview-note">
+                <i class="fas fa-leaf"></i>
+                <span>Every charging session is a step towards cleaner mobility.</span>
+            </div>
+        </section>
+
+        <section class="driver-details-card">
+            <div class="driver-card-heading">
+                <div class="driver-card-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div>
+                    <h4>Personal Information</h4>
+                    <p>Your registered account details</p>
+                </div>
+            </div>
+
+            <div class="driver-detail-item">
+                <span>Username</span>
+                <strong>{{ current_user.username }}</strong>
+            </div>
+
+            <div class="driver-detail-item">
+                <span>Email Address</span>
+                <strong>{{ current_user.email }}</strong>
+            </div>
+
+            <div class="driver-detail-item">
+                <span>Vehicle Number</span>
+                <strong>{{ current_user.vehicle_no or 'Not provided' }}</strong>
+            </div>
+        </section>
+    </div>
+
+    <!-- Driver Tips -->
+    <section class="driver-profile-tip">
+        <div class="driver-tip-icon">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        <div>
+            <h4>Keep your profile up to date</h4>
+            <p>
+                A clear profile picture, updated username and vehicle details
+                help keep your EV Charge account information accurate.
+            </p>
+        </div>
+        <button data-bs-toggle="modal" data-bs-target="#editProfileModal">
+            Update Profile <i class="fas fa-arrow-right"></i>
+        </button>
+    </section>
+
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1"
+    aria-labelledby="editProfileModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content driver-edit-modal">
+
+            <div class="modal-header">
+                <div>
+                    <span class="driver-eyebrow">ACCOUNT SETTINGS</span>
+                    <h5 class="modal-title" id="editProfileModalLabel">Edit Profile</h5>
+                </div>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
             <form method="POST" enctype="multipart/form-data">
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Profile Picture</label>
-                        <input type="file" name="profile_pic" class="form-control">
+
+                    <div class="driver-upload-section">
+                        <div class="driver-upload-preview">
+                            <img src="{{ current_user.profile_pic or '' }}"
+                                id="editProfilePreview" alt="Profile preview">
+                            <i class="fas fa-user" id="editProfilePlaceholder"></i>
+                        </div>
+                        <div>
+                            <label class="form-label">Profile Picture</label>
+                            <input type="file" name="profile_pic"
+                                id="profilePictureInput" style="display:none;"
+                                accept="image/*">
+                            <label name="profile_pic"
+                                for="profilePictureInput" class="form-control">Choose a file</label>
+                            <small>Choose an image for your profile.</small>
+                        </div>
                     </div>
+
                     <div class="mb-3">
                         <label class="form-label">Username</label>
-                        <input type="text" name="username" class="form-control" value="{{ current_user.username }}">
+                        <input type="text" name="username" class="form-control"
+                            value="{{ current_user.username }}" required>
                     </div>
+
                     <div class="mb-3">
-                        <label class="form-label">Bio</label>
-                        <textarea name="bio" class="form-control" rows="3">{{ current_user.bio }}</textarea>
+                        <div class="d-flex justify-content-between">
+                            <label class="form-label">Bio</label>
+                            <small id="bioCharCount" class="text-secondary">0 characters</small>
+                        </div>
+                        <textarea name="bio" id="profileBioInput"
+                            class="form-control" rows="3"
+                            maxlength="250"
+                            placeholder="Tell us something about yourself...">{{ current_user.bio or '' }}</textarea>
                     </div>
+
                 </div>
-                <div class="modal-footer border-secondary">
-                    <button type="submit" class="btn btn-primary">Save Changes</button>
+
+                <div class="modal-footer">
+                    <button type="button" class="driver-cancel-btn"
+                        data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="driver-save-btn">
+                        <i class="fas fa-check"></i> Save Changes
+                    </button>
                 </div>
             </form>
+
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Profile image fallback
+    const profileImage = document.getElementById("driverProfileImage");
+    const fallback = document.getElementById("driverAvatarFallback");
+
+    function checkProfileImage() {
+        if (profileImage && profileImage.getAttribute("src")) {
+            profileImage.onload = () => {
+                profileImage.style.display = "block";
+                fallback.style.display = "none";
+            };
+            profileImage.onerror = () => {
+                profileImage.style.display = "none";
+                fallback.style.display = "grid";
+            };
+            if (profileImage.complete && profileImage.naturalWidth > 0) {
+                profileImage.style.display = "block";
+                fallback.style.display = "none";
+            } else if (profileImage.complete) {
+                profileImage.style.display = "none";
+                fallback.style.display = "grid";
+            }
+        }
+    }
+    checkProfileImage();
+
+    // Edit modal image preview
+    const fileInput = document.getElementById("profilePictureInput");
+    const preview = document.getElementById("editProfilePreview");
+    const placeholder = document.getElementById("editProfilePlaceholder");
+
+    if (fileInput) {
+        fileInput.addEventListener("change", function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                this.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                preview.src = event.target.result;
+                preview.style.display = "block";
+                placeholder.style.display = "none";
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // Bio character counter
+    const bioInput = document.getElementById("profileBioInput");
+    const charCount = document.getElementById("bioCharCount");
+
+    function updateBioCount() {
+        if (bioInput && charCount) {
+            charCount.textContent = bioInput.value.length + " / 250 characters";
+        }
+    }
+
+    if (bioInput) {
+        bioInput.addEventListener("input", updateBioCount);
+        updateBioCount();
+    }
+
+    // Existing profile image inside edit modal
+    if (preview && preview.getAttribute("src")) {
+        preview.onload = () => {
+            preview.style.display = "block";
+            placeholder.style.display = "none";
+        };
+        preview.onerror = () => {
+            preview.style.display = "none";
+            placeholder.style.display = "block";
+        };
+    }
+});
+</script>
 {% endblock %}

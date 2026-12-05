@@ -1,97 +1,243 @@
+
 {% extends "base.html" %}
 
 {% block title %}Feedback - EV Charge{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-7">
+<div class="feedback-user-page">
 
-        <!-- Submit Review Card -->
-        <div class="card p-4 mb-4">
-            <h2 class="mb-1">&#9889; Submit a Review</h2>
-            <p class="text-secondary mb-4 small">Share your experience at a charging station</p>
+    <div class="user-feedback-header">
+        <div>
+            <span class="user-feedback-eyebrow">YOUR VOICE MATTERS</span>
+            <h2>Share Your Experience</h2>
+            <p>Your feedback helps us make EV charging better for everyone.</p>
+        </div>
+        <div class="feedback-header-icon">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <div class="user-feedback-layout">
+
+        <!-- Submit Feedback -->
+        <section class="user-feedback-form-card">
+
+            <div class="user-feedback-card-heading">
+                <div class="feedback-heading-icon">
+                    <i class="fas fa-pen-to-square"></i>
+                </div>
+                <div>
+                    <h5>Write a Review</h5>
+                    <p>Tell us about your charging experience.</p>
+                </div>
+            </div>
+
             <form method="POST" action="{{ url_for('user.feedback') }}">
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Select Station</label>
-                    <select name="station_id" class="form-select" required>
-                        <option value="" disabled selected>-- Choose a Station --</option>
+
+                <div class="user-feedback-field">
+                    <label for="feedback_station">
+                        Select Charging Station <span>*</span>
+                    </label>
+                    <select
+                        id="feedback_station"
+                        name="station_id"
+                        class="form-select"
+                        required
+                    >
+                        <option value="" disabled selected>Choose a station</option>
                         {% for station in stations %}
-                            <option value="{{ station.id }}">{{ station.name }} — {{ station.location }}</option>
+                            <option value="{{ station.id }}">
+                                {{ station.name }} — {{ station.location }}
+                            </option>
                         {% endfor %}
                     </select>
                 </div>
 
-                <div class="mb-4 text-center">
-                    <label class="form-label fw-semibold d-block mb-3">Rate Your Experience</label>
-                    <!-- Unicode star rating — no Font Awesome dependency -->
-                    <div class="star-rating" id="starRating">
-                        <input type="radio" id="star5" name="rating" value="5" required />
-                        <label for="star5" title="5 stars">&#9733;</label>
-                        <input type="radio" id="star4" name="rating" value="4" />
-                        <label for="star4" title="4 stars">&#9733;</label>
-                        <input type="radio" id="star3" name="rating" value="3" />
-                        <label for="star3" title="3 stars">&#9733;</label>
-                        <input type="radio" id="star2" name="rating" value="2" />
-                        <label for="star2" title="2 stars">&#9733;</label>
-                        <input type="radio" id="star1" name="rating" value="1" />
-                        <label for="star1" title="1 star">&#9733;</label>
+                <div class="user-rating-section">
+                    <label class="user-rating-label">
+                        Rate Your Experience <span>*</span>
+                    </label>
+
+                    <div class="user-star-rating" id="starRating">
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5" title="5 stars">
+                            <i class="fas fa-star"></i>
+                        </label>
+
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4" title="4 stars">
+                            <i class="fas fa-star"></i>
+                        </label>
+
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3" title="3 stars">
+                            <i class="fas fa-star"></i>
+                        </label>
+
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2" title="2 stars">
+                            <i class="fas fa-star"></i>
+                        </label>
+
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1" title="1 star">
+                            <i class="fas fa-star"></i>
+                        </label>
                     </div>
-                    <p class="text-secondary small mt-2" id="ratingText">Tap a star to rate</p>
+
+                    <p class="user-rating-feedback" id="ratingText">
+                        Select a star rating
+                    </p>
                 </div>
 
-                <div class="mb-4">
-                    <label class="form-label fw-semibold">Your Review</label>
-                    <textarea name="comment" class="form-control" rows="4"
-                        placeholder="Tell us about your experience at the station..."></textarea>
+                <div class="user-feedback-field">
+                    <label for="feedback_comment">Your Review</label>
+                    <textarea
+                        id="feedback_comment"
+                        name="comment"
+                        class="form-control"
+                        rows="5"
+                        placeholder="Share what went well or what we could improve..."
+                    ></textarea>
+                    <span class="feedback-field-hint">
+                        Your suggestions help improve our charging experience.
+                    </span>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">Submit Review</button>
+                <button type="submit" class="user-feedback-submit">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Review
+                    <i class="fas fa-arrow-right feedback-submit-arrow"></i>
+                </button>
+
             </form>
-        </div>
+        </section>
 
-        <!-- My Reviews Section -->
-        {% if my_feedbacks %}
-        <div class="card p-4">
-            <h5 class="mb-3">My Reviews</h5>
-            {% for fb in my_feedbacks %}
-            <div class="d-flex gap-3 py-3 {% if not loop.last %}border-bottom border-secondary{% endif %}">
-                <div class="flex-shrink-0">
-                    <div style="width: 42px; height: 42px; background: var(--accent-color); border-radius: 50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.1rem;">
-                        {{ current_user.username[0]|upper }}
-                    </div>
+        <!-- Feedback Information -->
+        <aside class="feedback-side-panel">
+
+            <div class="feedback-side-card">
+                <div class="feedback-side-icon">
+                    <i class="fas fa-lightbulb"></i>
                 </div>
-                <div class="flex-grow-1">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <strong>{{ fb.station.name }}</strong>
-                        <small class="text-secondary">{{ fb.timestamp.strftime('%d %b %Y') }}</small>
-                    </div>
-                    <div class="mb-1" style="letter-spacing: 2px;">
-                        {% for i in range(fb.rating or 0) %}
-                            <span class="text-warning" style="font-size: 1rem;">&#9733;</span>
-                        {% endfor %}
-                        {% for i in range(5 - (fb.rating or 0)) %}
-                            <span class="text-secondary" style="font-size: 1rem;">&#9733;</span>
-                        {% endfor %}
-                    </div>
-                    {% if fb.comment %}
-                        <p class="mb-0 text-secondary small">{{ fb.comment }}</p>
-                    {% endif %}
+                <h5>Why Your Feedback Matters</h5>
+                <p>
+                    Your reviews help us understand your experience and
+                    improve the quality of our charging stations.
+                </p>
+
+                <div class="feedback-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Help improve charging services</span>
+                </div>
+                <div class="feedback-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Share useful experiences</span>
+                </div>
+                <div class="feedback-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Help other EV users</span>
                 </div>
             </div>
+
+            <div class="feedback-side-card feedback-tip-card">
+                <div class="feedback-side-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h5>Be Honest & Helpful</h5>
+                <p>
+                    Share your genuine experience about station availability,
+                    charging facilities and overall service.
+                </p>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- My Reviews -->
+    {% if my_feedbacks %}
+    <section class="my-feedback-section">
+
+        <div class="my-feedback-heading">
+            <div>
+                <span class="user-feedback-eyebrow">YOUR FEEDBACK HISTORY</span>
+                <h4>My Reviews</h4>
+                <p>Previous experiences you've shared with us.</p>
+            </div>
+            <span class="my-feedback-count">
+                {{ my_feedbacks|length }} Reviews
+            </span>
+        </div>
+
+        <div class="my-feedback-list">
+            {% for fb in my_feedbacks %}
+            <article class="my-feedback-item">
+
+                <div class="my-feedback-avatar">
+                    {{ current_user.username[0]|upper }}
+                </div>
+
+                <div class="my-feedback-content">
+
+                    <div class="my-feedback-top">
+                        <div>
+                            <h6>{{ fb.station.name }}</h6>
+                            <span class="my-feedback-date">
+                                <i class="far fa-calendar-alt"></i>
+                                {{ fb.timestamp.strftime('%d %b %Y') }}
+                            </span>
+                        </div>
+
+                        <span class="my-feedback-rating-badge">
+                            <i class="fas fa-star"></i>
+                            {{ fb.rating or 0 }}/5
+                        </span>
+                    </div>
+
+                    <div class="my-feedback-stars">
+                        {% for i in range(fb.rating or 0) %}
+                            <i class="fas fa-star active"></i>
+                        {% endfor %}
+                        {% for i in range(5 - (fb.rating or 0)) %}
+                            <i class="fas fa-star inactive"></i>
+                        {% endfor %}
+                    </div>
+
+                    {% if fb.comment %}
+                    <p class="my-feedback-comment">{{ fb.comment }}</p>
+                    {% else %}
+                    <p class="my-feedback-no-comment">No written comment provided.</p>
+                    {% endif %}
+
+                </div>
+            </article>
             {% endfor %}
         </div>
-        {% endif %}
+    </section>
+    {% endif %}
 
-    </div>
 </div>
 
 <script>
-    const ratingLabels = {1: 'Poor', 2: 'Fair', 3: 'Good', 4: 'Very Good', 5: 'Excellent'};
+    const ratingLabels = {
+        1: 'Poor',
+        2: 'Fair',
+        3: 'Good',
+        4: 'Very Good',
+        5: 'Excellent'
+    };
+
     const ratingText = document.getElementById('ratingText');
-    document.querySelectorAll('.star-rating input').forEach(input => {
+    const ratingInputs = document.querySelectorAll('.user-star-rating input');
+
+    ratingInputs.forEach(input => {
         input.addEventListener('change', () => {
-            ratingText.textContent = ratingLabels[input.value] + ' — ' + input.value + ' star' + (input.value > 1 ? 's' : '');
-            ratingText.style.color = '#f09433';
+            const rating = Number(input.value);
+
+            ratingText.textContent =
+                ratingLabels[rating] + ' — ' + rating + ' out of 5';
+
+            ratingText.classList.add('selected');
         });
     });
 </script>

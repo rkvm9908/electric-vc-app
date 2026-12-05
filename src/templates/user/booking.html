@@ -1,115 +1,306 @@
+
 {% extends "base.html" %}
 
 {% block title %}Book Charging Slot - EV Charge{% endblock %}
 
 {% block content %}
-<div class="card p-4 mb-4">
-    <h2 class="mb-4">Select Your Charging Slot</h2>
-    <form method="GET" class="row g-3">
-        <div class="col-md-5">
-            <label class="form-label">Vehicle Type</label>
-            <select name="vehicle_type" class="form-select">
-                <option value="" {{ 'selected' if not selected_vehicle }}>All Types</option>
-                <option value="2W" {{ 'selected' if selected_vehicle == '2W' }}>2-Wheeler</option>
-                <option value="4W" {{ 'selected' if selected_vehicle == '4W' }}>4-Wheeler</option>
-            </select>
-        </div>
-        <div class="col-md-4">
-            <label class="form-label">Branch</label>
-            <select name="branch_id" class="form-select">
-                <option value="" {{ 'selected' if not selected_branch_id }}>All Branches</option>
-                {% for branch in branches %}
-                    <option value="{{ branch.id }}" {{ 'selected' if selected_branch_id == branch.id|string }}>{{ branch.branch_label }}</option>
-                {% endfor %}
-            </select>
-        </div>
-        <div class="col-md-3 d-flex align-items-end">
-            <button type="submit" class="btn btn-primary w-100">Show Branch Slots</button>
-        </div>
-    </form>
-</div>
+<div class="booking-page">
 
-{% if selected_branch %}
-    <div class="card mb-4">
-        <div class="card-body">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h4 class="mb-2">{{ selected_branch.branch_label }}</h4>
-                    <p class="mb-1 text-secondary"><i class="fas fa-map-marker-alt me-1"></i>{{ selected_branch.location or 'Location not set' }}</p>
-                    <p class="mb-1"><strong>Operating Hours:</strong> {{ selected_branch.open_time.strftime('%H:%M') if selected_branch.open_time else '06:00' }} - {{ selected_branch.close_time.strftime('%H:%M') if selected_branch.close_time else '22:00' }}</p>
-                    <p class="mb-1"><strong>Capacity:</strong> {{ selected_branch.slots_2w_total }} x 2W, {{ selected_branch.slots_4w_total }} x 4W</p>
-                    <p class="mb-0"><strong>Available Now:</strong> {{ available_2w }} x 2W, {{ available_4w }} x 4W ({{ total_available }} total)</p>
-                </div>
-                <div class="col-md-4 text-end">
-                    <span class="badge bg-info text-dark">Book this branch</span>
-                </div>
+    <!-- Header -->
+    <div class="booking-page-header">
+        <div>
+            <span class="booking-eyebrow">EV CHARGE / RESERVATIONS</span>
+            <h2>Book Your Charging Slot</h2>
+            <p>Find a nearby branch and reserve your charging time.</p>
+        </div>
+        <div class="booking-header-icon">
+            <i class="fas fa-charging-station"></i>
+        </div>
+    </div>
+
+    <!-- Booking Steps -->
+    <div class="booking-steps">
+        <div class="booking-step active">
+            <span>01</span>
+            <div>
+                <strong>Choose Branch</strong>
+                <small>Find available slots</small>
+            </div>
+        </div>
+        <div class="booking-step-divider"></div>
+        <div class="booking-step {% if selected_branch %}active{% endif %}">
+            <span>02</span>
+            <div>
+                <strong>Booking Details</strong>
+                <small>Select date and time</small>
+            </div>
+        </div>
+        <div class="booking-step-divider"></div>
+        <div class="booking-step">
+            <span>03</span>
+            <div>
+                <strong>Confirmation</strong>
+                <small>Complete reservation</small>
             </div>
         </div>
     </div>
 
-    <div class="card mb-4">
-        <div class="card-body">
-            <h4 class="mb-4">Complete Your Booking</h4>
-            <form method="POST" class="row g-3">
-                <input type="hidden" name="branch_id" value="{{ selected_branch.id }}">
-                <div class="col-md-6">
-                    <label class="form-label">Vehicle Type</label>
-                    <select name="vehicle_type" class="form-select" required>
-                        <option value="" {{ 'selected' if not selected_vehicle }}>Choose vehicle type</option>
+    <!-- Filters -->
+    <section class="booking-filter-card">
+        <div class="booking-section-heading">
+            <div class="booking-heading-icon">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+            <div>
+                <h4>Find Charging Availability</h4>
+                <p>Filter branches based on your vehicle and location.</p>
+            </div>
+        </div>
+
+        <form method="GET" class="booking-filter-form">
+            <div class="booking-field">
+                <label for="filterVehicle">Vehicle Type</label>
+                <div class="booking-input-wrap">
+                    <i class="fas fa-car"></i>
+                    <select name="vehicle_type" id="filterVehicle" class="form-select">
+                        <option value="" {{ 'selected' if not selected_vehicle }}>All Types</option>
                         <option value="2W" {{ 'selected' if selected_vehicle == '2W' }}>2-Wheeler</option>
                         <option value="4W" {{ 'selected' if selected_vehicle == '4W' }}>4-Wheeler</option>
                     </select>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label">Booking Date</label>
-                    <input type="date" name="booking_date" class="form-control" required min="{{ today }}" max="{{ max_date }}">
+            </div>
+
+            <div class="booking-field">
+                <label for="filterBranch">Charging Branch</label>
+                <div class="booking-input-wrap">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select name="branch_id" id="filterBranch" class="form-select">
+                        <option value="" {{ 'selected' if not selected_branch_id }}>All Branches</option>
+                        {% for branch in branches %}
+                            <option value="{{ branch.id }}"
+                                {{ 'selected' if selected_branch_id == branch.id|string }}>
+                                {{ branch.branch_label }}
+                            </option>
+                        {% endfor %}
+                    </select>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label">Booking Time</label>
-                    <input type="time" name="booking_time" class="form-control" required>
+            </div>
+
+            <button type="submit" class="booking-filter-btn">
+                <i class="fas fa-search"></i>
+                Find Slots
+            </button>
+        </form>
+    </section>
+
+    {% if selected_branch %}
+
+        <!-- Selected Branch -->
+        <section class="selected-branch-card">
+            <div class="selected-branch-top">
+                <div class="selected-branch-icon">
+                    <i class="fas fa-charging-station"></i>
                 </div>
-                <div class="col-md-6 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary w-100">Confirm Booking</button>
+                <div class="selected-branch-name">
+                    <span class="booking-eyebrow">SELECTED LOCATION</span>
+                    <h3>{{ selected_branch.branch_label }}</h3>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ selected_branch.location or 'Location not set' }}
+                    </p>
                 </div>
-            </form>
-        </div>
-    </div>
-{% else %}
-    <div class="row row-cols-1 row-cols-md-2 g-4">
-        {% for item in branch_summaries %}
-            <div class="col">
-                <div class="card h-100 p-3">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="selected-branch-badge">
+                    <i class="fas fa-check-circle"></i> Selected
+                </span>
+            </div>
+
+            <div class="selected-branch-meta">
+                <div>
+                    <i class="far fa-clock"></i>
+                    <span>
+                        <small>Operating Hours</small>
+                        <strong>
+                            {{ selected_branch.open_time.strftime('%H:%M') if selected_branch.open_time else '06:00' }}
+                            -
+                            {{ selected_branch.close_time.strftime('%H:%M') if selected_branch.close_time else '22:00' }}
+                        </strong>
+                    </span>
+                </div>
+                <div>
+                    <i class="fas fa-layer-group"></i>
+                    <span>
+                        <small>Total Capacity</small>
+                        <strong>
+                            {{ selected_branch.slots_2w_total }} x 2W,
+                            {{ selected_branch.slots_4w_total }} x 4W
+                        </strong>
+                    </span>
+                </div>
+            </div>
+
+            <div class="selected-availability">
+                <div class="availability-heading">
+                    <strong>Available Slots</strong>
+                    <span>{{ total_available }} slots available</span>
+                </div>
+
+                <div class="availability-grid">
+                    <div class="availability-item">
+                        <div class="availability-item-icon">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
                         <div>
-                            <h5 class="mb-1">{{ item.branch.branch_label }}</h5>
-                            <p class="text-secondary small mb-1">{{ item.branch.location or 'Location not set' }}</p>
-                            <p class="mb-0"><strong>Available:</strong> {{ item.total_available }}</p>
+                            <small>2-Wheeler</small>
+                            <strong>{{ available_2w }}</strong>
+                            <span>Available slots</span>
                         </div>
-                        <a href="{{ url_for('user.booking', branch_id=item.branch.id, vehicle_type=selected_vehicle) }}" class="btn btn-outline-primary">Book</a>
                     </div>
-                    <div class="row text-center">
-                        <div class="col">
-                            <div class="p-3 bg-light rounded-3 mb-2">
-                                <div class="text-muted small">2W Available</div>
-                                <div class="h4 mb-0">{{ item.available_2w }}</div>
-                            </div>
+
+                    <div class="availability-item">
+                        <div class="availability-item-icon">
+                            <i class="fas fa-car-side"></i>
                         </div>
-                        <div class="col">
-                            <div class="p-3 bg-light rounded-3 mb-2">
-                                <div class="text-muted small">4W Available</div>
-                                <div class="h4 mb-0">{{ item.available_4w }}</div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="p-3 bg-light rounded-3 mb-2">
-                                <div class="text-muted small">Total</div>
-                                <div class="h4 mb-0">{{ item.total_available }}</div>
-                            </div>
+                        <div>
+                            <small>4-Wheeler</small>
+                            <strong>{{ available_4w }}</strong>
+                            <span>Available slots</span>
                         </div>
                     </div>
                 </div>
             </div>
-        {% endfor %}
-    </div>
-{% endif %}
+        </section>
+
+        <!-- Booking Form -->
+        <section class="booking-form-card">
+            <div class="booking-section-heading">
+                <div class="booking-heading-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div>
+                    <h4>Complete Your Booking</h4>
+                    <p>Choose your vehicle type and preferred charging time.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="booking-details-form">
+                <input type="hidden" name="branch_id" value="{{ selected_branch.id }}">
+
+                <div class="booking-form-grid">
+                    <div class="booking-field">
+                        <label for="bookingVehicle">Vehicle Type <span>*</span></label>
+                        <div class="booking-input-wrap">
+                            <i class="fas fa-car"></i>
+                            <select name="vehicle_type" id="bookingVehicle" class="form-select" required>
+                                <option value="" {{ 'selected' if not selected_vehicle }}>Choose vehicle type</option>
+                                <option value="2W" {{ 'selected' if selected_vehicle == '2W' }}>2-Wheeler</option>
+                                <option value="4W" {{ 'selected' if selected_vehicle == '4W' }}>4-Wheeler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="bookingDate">Booking Date <span>*</span></label>
+                        <div class="booking-input-wrap">
+                            <i class="far fa-calendar-alt"></i>
+                            <input type="date" name="booking_date" id="bookingDate"
+                                class="form-control" required
+                                min="{{ today }}" max="{{ max_date }}">
+                        </div>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="bookingTime">Booking Time <span>*</span></label>
+                        <div class="booking-input-wrap">
+                            <i class="far fa-clock"></i>
+                            <input type="time" name="booking_time" id="bookingTime"
+                                class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-form-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Please verify your vehicle type, date and time before confirming.</span>
+                </div>
+
+                <button type="submit" class="booking-confirm-btn">
+                    <i class="fas fa-check-circle"></i>
+                    Confirm Booking
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+    {% else %}
+
+        <!-- Available Branches -->
+        <div class="branch-list-heading">
+            <div>
+                <h3>Available Charging Branches</h3>
+                <p>Choose a branch to view its charging slots.</p>
+            </div>
+            <span class="branch-count">
+                <i class="fas fa-map-marker-alt"></i>
+                {{ branch_summaries|length }} Locations
+            </span>
+        </div>
+
+        <div class="booking-branch-grid">
+            {% for item in branch_summaries %}
+                <article class="booking-branch-card">
+
+                    <div class="branch-card-top">
+                        <div class="branch-card-icon">
+                            <i class="fas fa-charging-station"></i>
+                        </div>
+                        <span class="branch-availability-badge">
+                            <span></span> {{ item.total_available }} Available
+                        </span>
+                    </div>
+
+                    <h4>{{ item.branch.branch_label }}</h4>
+
+                    <p class="branch-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ item.branch.location or 'Location not set' }}
+                    </p>
+
+                    <div class="branch-slot-breakdown">
+                        <div>
+                            <i class="fas fa-motorcycle"></i>
+                            <span>2-Wheeler</span>
+                            <strong>{{ item.available_2w }}</strong>
+                        </div>
+                        <div>
+                            <i class="fas fa-car-side"></i>
+                            <span>4-Wheeler</span>
+                            <strong>{{ item.available_4w }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="branch-card-footer">
+                        <div>
+                            <small>Total Available</small>
+                            <strong>{{ item.total_available }} Slots</strong>
+                        </div>
+                        <a href="{{ url_for('user.booking', branch_id=item.branch.id, vehicle_type=selected_vehicle) }}"
+                            class="branch-book-btn">
+                            Select Branch <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </article>
+            {% else %}
+                <div class="booking-empty-state">
+                    <div><i class="fas fa-map-marked-alt"></i></div>
+                    <h4>No Charging Branches Found</h4>
+                    <p>There are currently no branches available for your selection.</p>
+                    <a href="{{ url_for('user.booking') }}">Clear Filters</a>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% endif %}
+
+</div>
 {% endblock %}

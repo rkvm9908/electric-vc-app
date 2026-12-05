@@ -1,50 +1,152 @@
+
 {% extends "base.html" %}
 
-{% block title %}Track Branches - EV Charge{% endblock %}
+{% block title %}Explore Charging Branches - EV Charge{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-md-4">
-        <div class="card p-3">
-            <h3>Nearby Branches</h3>
-            <p class="text-secondary small">Showing branches across Tamil Nadu.</p>
-            <div class="list-group list-group-flush bg-transparent" style="max-height: 500px; overflow-y: auto;">
-                {% for branch in branches %}
-                {% if branch.latitude and branch.longitude %}
-                <div class="list-group-item bg-transparent border-secondary py-3 branch-item" data-lat="{{ branch.latitude }}" data-lng="{{ branch.longitude }}" style="cursor: pointer;">
-                    <h6 class="mb-1 text-accent">{{ branch.branch_label }}</h6>
-                    <p class="mb-0 small text-secondary"><i class="fas fa-map-marker-alt me-1"></i>{{ branch.location or branch.station.location }}</p>
-                    <div class="mt-2">
-                        <span class="badge bg-primary text-white">{{ branch_totals[branch.id]['2w'] if branch.id in branch_totals else 0 }} 2W Available</span>
-                        <span class="badge bg-success text-white">{{ branch_totals[branch.id]['4w'] if branch.id in branch_totals else 0 }} 4W Available</span>
-                    </div>
-                </div>
-                {% endif %}
-                {% endfor %}
-            </div>
+<div class="tracking-page">
+
+    <!-- Page Header -->
+    <div class="tracking-header">
+        <div>
+            <span class="tracking-eyebrow">LOCATION EXPLORER</span>
+            <h2>Find Charging Stations</h2>
+            <p>Explore available EV charging branches across Tamil Nadu.</p>
+        </div>
+
+        <div class="tracking-header-badge">
+            <i class="fas fa-map-marked-alt"></i>
+            <span>Tamil Nadu</span>
         </div>
     </div>
-    <div class="col-md-8">
-        <div class="card p-0 overflow-hidden" style="height: 600px; background: #1a1a1a; position: relative;">
-            <div id="map" style="width: 100%; height: 100%;"></div>
-            <div class="position-absolute bottom-0 start-0 p-3 w-100 bg-dark border-top border-secondary" style="z-index: 1000;">
-                <span class="text-success"><i class="fas fa-circle me-2 small"></i>Live Map: Tamil Nadu Region</span>
+
+    <!-- Tracking Layout -->
+    <div class="tracking-layout">
+
+        <!-- Branch List -->
+        <aside class="tracking-sidebar">
+            <div class="tracking-sidebar-heading">
+                <div>
+                    <h5>Nearby Branches</h5>
+                    <p>Select a branch to view its location.</p>
+                </div>
+                <span class="tracking-branch-count">{{ branches|length }}</span>
             </div>
-        </div>
+
+            <div class="tracking-branch-list">
+                {% for branch in branches %}
+                    {% if branch.latitude and branch.longitude %}
+                    <button
+                        type="button"
+                        class="tracking-branch-item branch-item"
+                        data-lat="{{ branch.latitude }}"
+                        data-lng="{{ branch.longitude }}"
+                    >
+                        <div class="tracking-branch-top">
+                            <div class="tracking-branch-icon">
+                                <i class="fas fa-charging-station"></i>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square tracking-branch-arrow"></i>
+                        </div>
+
+                        <h6>{{ branch.branch_label }}</h6>
+
+                        <p class="tracking-branch-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {{ branch.location or branch.station.location }}
+                        </p>
+
+                        <div class="tracking-availability">
+                            <span class="tracking-slot two-wheel">
+                                <i class="fas fa-motorcycle"></i>
+                                {{ branch_totals[branch.id]['2w'] if branch.id in branch_totals else 0 }} Available
+                            </span>
+                            <span class="tracking-slot four-wheel">
+                                <i class="fas fa-car"></i>
+                                {{ branch_totals[branch.id]['4w'] if branch.id in branch_totals else 0 }} Available
+                            </span>
+                        </div>
+                    </button>
+                    {% endif %}
+                {% else %}
+                    <div class="tracking-empty-state">
+                        <i class="fas fa-location-dot"></i>
+                        <h6>No branches available</h6>
+                        <p>Charging branch locations will appear here.</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="tracking-sidebar-footer">
+                <i class="fas fa-info-circle"></i>
+                Select any branch to locate it on the map.
+            </div>
+        </aside>
+
+        <!-- Map Section -->
+        <section class="tracking-map-section">
+            <div class="tracking-map-header">
+                <div>
+                    <h5>Branch Locations</h5>
+                    <p>Explore charging points on the map</p>
+                </div>
+                <span class="tracking-map-label">
+                    <span class="tracking-map-dot"></span>
+                    Map View
+                </span>
+            </div>
+
+            <div class="tracking-map-wrapper">
+                <div id="map"></div>
+                <div class="tracking-map-overlay">
+                    <i class="fas fa-location-dot"></i>
+                    <span>Charging network across Tamil Nadu</span>
+                </div>
+            </div>
+
+            <div class="tracking-map-footer">
+                <div class="tracking-map-legend">
+                    <span class="tracking-legend-dot"></span>
+                    Charging branch
+                </div>
+                <span class="tracking-map-hint">
+                    <i class="fas fa-mouse-pointer"></i>
+                    Click a marker for branch details
+                </span>
+            </div>
+        </section>
+
     </div>
 </div>
 
 <!-- Google Maps Integration -->
 <script>
     function initMap() {
+        const mapElement = document.getElementById("map");
+        if (!mapElement) return;
+
         const tnCenter = { lat: 11.1271, lng: 78.6569 };
-        const map = new google.maps.Map(document.getElementById("map"), {
+
+        const map = new google.maps.Map(mapElement, {
             zoom: 7,
             center: tnCenter,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: true,
             styles: [
-                { elementType: "geometry", stylers: [{ color: "#242f3e" }] },
-                { elementType: "labels.text.stroke", stylers: [{ color: "#242f3e" }] },
-                { elementType: "labels.text.fill", stylers: [{ color: "#746855" }] },
+                { elementType: "geometry", stylers: [{ color: "#202b24" }] },
+                { elementType: "labels.text.stroke", stylers: [{ color: "#202b24" }] },
+                { elementType: "labels.text.fill", stylers: [{ color: "#b8c7bb" }] },
+                {
+                    featureType: "road",
+                    elementType: "geometry",
+                    stylers: [{ color: "#344438" }]
+                },
+                {
+                    featureType: "water",
+                    elementType: "geometry",
+                    stylers: [{ color: "#142b32" }]
+                }
             ]
         });
 
@@ -52,10 +154,10 @@
             {% for branch in branches %}
                 {% if branch.latitude and branch.longitude %}
                 {
-                    name: "{{ branch.branch_label }}",
+                    name: {{ branch.branch_label|tojson }},
                     lat: {{ branch.latitude }},
                     lng: {{ branch.longitude }},
-                    location: "{{ branch.location or branch.station.location }}",
+                    location: {{ (branch.location or branch.station.location)|tojson }},
                     slots_2w: {{ branch_totals[branch.id]['2w'] if branch.id in branch_totals else 0 }},
                     slots_4w: {{ branch_totals[branch.id]['4w'] if branch.id in branch_totals else 0 }}
                 },
@@ -64,50 +166,96 @@
         ];
 
         const infoWindow = new google.maps.InfoWindow();
+        const markers = [];
 
-        branches.forEach(branch => {
+        branches.forEach((branch, index) => {
             const marker = new google.maps.Marker({
                 position: { lat: branch.lat, lng: branch.lng },
                 map: map,
                 title: branch.name,
                 icon: {
                     path: google.maps.SymbolPath.CIRCLE,
-                    scale: 10,
-                    fillColor: "#3897f0",
+                    scale: 9,
+                    fillColor: "#a3e635",
                     fillOpacity: 1,
                     strokeWeight: 2,
-                    strokeColor: "#ffffff",
+                    strokeColor: "#ffffff"
                 }
             });
 
             marker.addListener("click", () => {
-                const contentText = `
-                    <div style="color: #000; padding: 10px;">
-                        <h6 style="margin: 0 0 5px 0; color: #3897f0;">${branch.name}</h6>
-                        <p style="margin: 0 0 10px 0; font-size: 0.9rem;">${branch.location}</p>
-                        <hr style="margin: 5px 0;">
-                        <div style="font-size: 0.8rem; font-weight: bold;">
-                            2W Available: ${branch.slots_2w} <br>
-                            4W Available: ${branch.slots_4w}
+                const content = `
+                    <div class="ev-map-info-window">
+                        <h6 class="ev-map-info-title">${branch.name}</h6>
+
+                        <p class="ev-map-info-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${branch.location}
+                        </p>
+
+                        <div class="ev-map-info-divider"></div>
+
+                        <div class="ev-map-info-slots">
+                            <div>
+                                <i class="fas fa-motorcycle"></i>
+                                <span>2W Available</span>
+                                <strong>${branch.slots_2w}</strong>
+                            </div>
+                            <div>
+                                <i class="fas fa-car"></i>
+                                <span>4W Available</span>
+                                <strong>${branch.slots_4w}</strong>
+                            </div>
                         </div>
                     </div>
                 `;
-                infoWindow.setContent(contentText);
+
+
+
+                infoWindow.setContent(content);
                 infoWindow.open(map, marker);
-                map.setCenter(marker.getPosition());
+                map.panTo(marker.getPosition());
                 map.setZoom(15);
+
+                document.querySelectorAll(".tracking-branch-item").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                const selectedItem = document.querySelectorAll(".tracking-branch-item")[index];
+                if (selectedItem) selectedItem.classList.add("active");
             });
+
+            markers.push(marker);
         });
 
-        document.querySelectorAll('.branch-item').forEach(item => {
-            item.addEventListener('click', () => {
+        document.querySelectorAll(".tracking-branch-item").forEach((item, index) => {
+            item.addEventListener("click", () => {
                 const lat = parseFloat(item.dataset.lat);
                 const lng = parseFloat(item.dataset.lng);
-                map.setCenter({ lat, lng });
+
+                if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+                map.panTo({ lat, lng });
                 map.setZoom(15);
+
+                document.querySelectorAll(".tracking-branch-item").forEach(branch => {
+                    branch.classList.remove("active");
+                });
+
+                item.classList.add("active");
+
+                if (markers[index]) {
+                    google.maps.event.trigger(markers[index], "click");
+                }
             });
         });
     }
 </script>
-<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ gmaps_api_key }}&callback=initMap"></script>
+
+<script
+    async
+    defer
+    src="https://maps.googleapis.com/maps/api/js?key={{ gmaps_api_key }}&callback=initMap">
+</script>
+
 {% endblock %}
