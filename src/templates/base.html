@@ -277,9 +277,63 @@
 
     <!-- FOOTER -->
     {% include 'footer.html' %}
-
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- MOBILE NAVBAR AUTO CLOSE -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const navbar = document.querySelector('.ev-navbar');
+    const collapseElement = document.getElementById('navbarNav');
+    if (!navbar || !collapseElement || !window.bootstrap) {
+        return;
+    }
+    const mobileScreen = window.matchMedia('(max-width: 991.98px)');
+    const collapse = bootstrap.Collapse.getOrCreateInstance(
+        collapseElement,
+        { toggle: false }
+    );
+    function closeMobileMenu() {
+        if (
+            mobileScreen.matches &&
+            collapseElement.classList.contains('show')
+        ) {
+            collapse.hide();
+        }
+    }
+    // Close after selecting a navigation link.
+    collapseElement.querySelectorAll(
+        '.nav-link:not(.dropdown-toggle)'
+    ).forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Close after selecting a theme.
+    collapseElement.querySelectorAll('.theme-option').forEach(
+        function (button) {
+            button.addEventListener('click', closeMobileMenu);
+        }
+    );
+
+    // Close when clicking outside the navbar.
+    document.addEventListener('click', function (event) {
+        if (
+            mobileScreen.matches &&
+            collapseElement.classList.contains('show') &&
+            !navbar.contains(event.target)
+        ) {
+            closeMobileMenu();
+        }
+    });
+
+    // Close when pressing Escape.
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeMobileMenu();
+        }
+    });
+
+});
+</script>
 
     <!-- AUTOMATIC CSRF TOKEN -->
     <script>
