@@ -350,3 +350,14 @@ html[data-theme="light"] .ev-brand-icon {
         margin: 5px 0 8px !important;
     }
 }
+
+@media (max-width: 575.98px) {
+    .navbar > .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .navbar-brand {
+        font-size: 1.18rem;
+    }
+}

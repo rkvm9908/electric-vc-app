@@ -1,6 +1,9 @@
 
 {% extends "base.html" %}
-
+{% block page_css %}
+<link rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/home.css', v='2.0') }}">
+{% endblock %}
 {% block content %}
 
 <main class="home-page">
@@ -28,19 +31,19 @@
             <div class="home-hero-actions">
                 {% if current_user.is_authenticated %}
                     {% if current_user.role == 'admin' %}
-                        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary home-primary-btn">
                             <i class="fas fa-gauge-high me-2"></i>Go to Dashboard
                         </a>
                     {% else %}
-                        <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary">
+                        <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary home-primary-btn">
                             <i class="fas fa-gauge-high me-2"></i>Go to Dashboard
                         </a>
                     {% endif %}
                 {% else %}
-                    <a href="{{ url_for('user.register') }}" class="btn btn-primary">
+                    <a href="{{ url_for('user.register') }}" class="btn btn-primary home-primary-btn">
                         <i class="fas fa-user-plus me-2"></i>Get Started
                     </a>
-                    <a href="{{ url_for('login') }}" class="btn btn-outline">
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary home-secondary-btn">
                         <i class="fas fa-right-to-bracket me-2"></i>Login
                     </a>
                 {% endif %}
@@ -163,16 +166,16 @@
 
         {% if current_user.is_authenticated %}
             {% if current_user.role == 'admin' %}
-                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary home-primary-btn home-cta-btn">
                     Go to Admin Dashboard
                 </a>
             {% else %}
-                <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary">
+                <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary home-primary-btn home-cta-btn">
                     Go to My Dashboard
                 </a>
             {% endif %}
         {% else %}
-            <a href="{{ url_for('user.register') }}" class="btn btn-primary">
+            <a href="{{ url_for('user.register') }}" class="btn btn-primary home-primary-btn home-cta-btn">
                 Create Account
             </a>
         {% endif %}

@@ -1,6 +1,9 @@
 
 {% extends "base.html" %}
-
+{% block page_css %}
+<link rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/admin-stations.css', v='2.0') }}">
+{% endblock %}
 {% block title %}Stations Management - EV Charge{% endblock %}
 
 {% block content %}

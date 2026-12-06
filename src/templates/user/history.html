@@ -1,6 +1,9 @@
 
 {% extends "base.html" %}
-
+{% block page_css %}
+<link rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/user-history.css', v='2.0') }}">
+{% endblock %}
 {% block title %}Booking History - EV Charge{% endblock %}
 
 {% block content %}

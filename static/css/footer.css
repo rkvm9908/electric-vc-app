@@ -49,6 +49,13 @@
 }
 
 .ev-footer-logo-icon {
+    width: 36px;
+    height: 36px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--accent-color);
+    color: #17220f;
     font-size: 1rem;
 }
 

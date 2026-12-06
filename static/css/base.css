@@ -318,6 +318,31 @@ textarea.form-control {
     box-shadow: var(--shadow-soft);
 }
 
+/* Profile and history */
+
+.profile-pic {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.history-item {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+}
+
 /* Bootstrap helpers and content safety */
 
 .row > *,
@@ -391,7 +416,16 @@ button {
         padding: 10px 18px !important;
         font-size: 0.95rem;
     }
+    
+    .history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
 
+.profile-pic {
+    width: 88px;
+    height: 88px;
+}
     .form-control,
     .form-select {
         min-height: 45px;
@@ -428,4 +462,41 @@ button {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+}
+
+/* Global date and time picker visibility */
+
+html[data-theme="default"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="default"] input[type="time"]::-webkit-calendar-picker-indicator,
+html[data-theme="ocean"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="ocean"] input[type="time"]::-webkit-calendar-picker-indicator,
+html[data-theme="sunset"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="sunset"] input[type="time"]::-webkit-calendar-picker-indicator {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: brightness(0) invert(1) !important;
+    cursor: pointer !important;
+}
+
+html[data-theme="default"] input[type="date"],
+html[data-theme="default"] input[type="time"],
+html[data-theme="ocean"] input[type="date"],
+html[data-theme="ocean"] input[type="time"],
+html[data-theme="sunset"] input[type="date"],
+html[data-theme="sunset"] input[type="time"] {
+    color-scheme: dark !important;
+}
+
+html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+html[data-theme="light"] input[type="date"],
+html[data-theme="light"] input[type="time"] {
+    color-scheme: light !important;
 }
