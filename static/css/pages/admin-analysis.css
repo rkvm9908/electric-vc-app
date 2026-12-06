@@ -16,40 +16,30 @@
 }
 
 
+
 .admin-analysis-compute-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
     width: 100%;
     min-width: 180px;
     min-height: 46px;
-    padding: 11px 20px;
-    border: 1px solid var(--accent-color);
-    border-radius: 10px;
-    background: var(--accent-color);
-    color: #17210e !important;
+    padding: 11px 20px !important;
+    border-radius: 10px !important;
     font-size: .88rem;
     font-weight: 800;
-    letter-spacing: .01em;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, .14);
-    cursor: pointer;
-    transition: transform .2s ease,
-                filter .2s ease,
-                box-shadow .2s ease;
-}
-
-.admin-analysis-compute-btn i {
-    color: #17210e !important;
-    font-size: .95rem;
+    gap: 9px;
+    transition: transform .2s ease, filter .2s ease;
 }
 
 .admin-analysis-compute-btn:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.1);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
 }
 
+.admin-analysis-compute-btn i {
+    color: inherit;
+}
+.admin-analysis-compute-btn span {
+    color: black;
+}
 .admin-analysis-compute-btn:active {
     transform: translateY(0);
     box-shadow: none;
