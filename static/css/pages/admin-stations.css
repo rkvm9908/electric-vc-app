@@ -362,6 +362,7 @@
 }
 
 #map-picker {
+    height: 300px;
     overflow: hidden;
     border: 1px solid var(--border-color) !important;
     border-radius: 12px !important;

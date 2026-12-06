@@ -13,11 +13,20 @@
     <!-- Welcome Header -->
     <section class="user-welcome">
         <div class="welcome-profile">
-            <img
-                src="{{ current_user.profile_pic }}"
-                alt="Profile picture"
-                class="welcome-avatar"
-            >
+            <div class="welcome-avatar-wrap">
+                {% if current_user.profile_pic %}
+                <img
+                    src="{{ current_user.profile_pic }}"
+                    alt="Profile picture"
+                    class="welcome-avatar"
+                    onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                >
+                {% endif %}
+                <span class="welcome-avatar-fallback"
+                    {% if current_user.profile_pic %}hidden{% endif %}>
+                    <i class="fas fa-user"></i>
+                </span>
+            </div>
 
             <div class="welcome-text">
                 <span class="section-eyebrow">YOUR EV CHARGE SPACE</span>
