@@ -51,8 +51,14 @@ if database_url:
             1
         )
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = database_url
+    if database_url.startswith('postgresql://'):
+        database_url = database_url.replace(
+            'postgresql://',
+            'postgresql+psycopg2://',
+            1
+        )
 
+    app.config['SQLALCHEMY_DATABASE_URI'] = database_url
 else:
     instance_dir = os.path.join(BASE_DIR, 'instance')
     os.makedirs(instance_dir, exist_ok=True)
